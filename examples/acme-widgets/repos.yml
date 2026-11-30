@@ -1,0 +1,13 @@
+# Repositories this HQ works with. tools/status.mjs turns this into REPOS.md.
+- name: acme-widgets/hq
+  purpose: This head office
+  default_branch: main
+  ci: validate, status
+  status: active
+  autonomy: 0
+- name: acme-widgets/shop-site
+  purpose: The new online shop front
+  default_branch: main
+  ci: build, test
+  status: active
+  autonomy: 0

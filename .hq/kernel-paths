@@ -1,0 +1,35 @@
+# Paths an upgrade replaces with the newer template version, compared file by file.
+# Everything not listed here belongs to the company; an upgrade changes a company
+# file only to bump .hq/version or to apply a migration step from CHANGELOG.md.
+AGENTS.md
+CLAUDE.md
+LICENSE
+SECURITY.md
+SETUP.md
+START-HERE.md
+UPGRADING.md
+CHANGELOG.md
+PAUSE.example
+rules/core.md
+prompts/
+tools/
+.hq/schemas/
+.hq/kernel-paths
+.github/workflows/
+.github/pull_request_template.md
+.claude/settings.json
+docs/images/
+docs/setup-timings.md
+docs/status-page.md
+projects/_template.md
+plans/_template.md
+queue/_template.md
+decisions/0000-template.md
+workstreams/_template.md
+progress/_template.md
+handoffs/_template.md
+internal/README.md
+examples/
+modules/
+package.json
+.gitattributes

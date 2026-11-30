@@ -1,0 +1,13 @@
+{
+  "folder": "decisions",
+  "required": ["schema", "id", "title", "status", "decided_by", "date"],
+  "fields": {
+    "schema": { "type": "integer", "values": [1] },
+    "id": { "type": "integer" },
+    "title": { "type": "string" },
+    "status": { "type": "enum", "values": ["proposed", "accepted", "superseded"] },
+    "decided_by": { "type": "string" },
+    "date": { "type": "date" },
+    "supersedes": { "type": "integer" }
+  }
+}

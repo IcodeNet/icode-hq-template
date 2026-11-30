@@ -1,0 +1,9 @@
+# Repositories this HQ works with. node tools/status.mjs turns this into REPOS.md.
+# One entry per repository, in this form (the starter prompt fills it in):
+#
+# - name: your-org/your-repo
+#   purpose: What it is for, in a few words
+#   default_branch: main
+#   ci: the names of its required checks
+#   status: active
+#   autonomy: 0

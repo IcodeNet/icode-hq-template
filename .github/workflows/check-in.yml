@@ -1,0 +1,59 @@
+name: check-in
+
+# Opens, or updates, one "HQ check-in" issue on weekdays. It runs no model and
+# needs no key. The job runs only when the repository variable HQ_CHECKIN is
+# "on" (or on a manual run), so while it is off a scheduled run is skipped and
+# uses no runner. While on, it runs once each weekday for a few seconds (on a
+# private repository GitHub counts a run as at least one minute). It posts only
+# when .hq/setup.yml also says "checkin: on". node tools/bootstrap.mjs sets both
+# after the owner says yes.
+# It runs at 08:07 UTC on weekdays. To change the time, edit the cron line
+# below by pull request; an upgrade shows that change to you rather than
+# overwriting it. It posts at most once a day. If the owner closes the issue, the next check-in opens
+# a new one; keep it open to collect the daily updates in one place.
+
+on:
+  schedule:
+    - cron: "7 8 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: check-in
+  cancel-in-progress: false
+
+jobs:
+  check-in:
+    if: vars.HQ_CHECKIN == 'on' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build the check-in
+        id: build
+        run: node tools/checkin.mjs --event "$GITHUB_EVENT_NAME" --out "$RUNNER_TEMP/check-in.md"
+      - name: Open or update the issue
+        if: steps.build.outputs.post == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh label create check-in --repo "$REPO" --color 1f6feb --description "Daily HQ check-in" 2>/dev/null || true
+          number=$(gh issue list --repo "$REPO" --label check-in --state open --limit 1 --json number --jq '.[0].number // empty')
+          today="HQ check-in, $(date -u +%F)"
+          if [ -n "$number" ] && [ "$GITHUB_EVENT_NAME" = "schedule" ] && gh issue view "$number" --repo "$REPO" --json body --jq .body | head -1 | grep -qF "$today"; then
+            echo "Already posted today."
+          elif [ -n "$number" ]; then
+            gh issue edit "$number" --repo "$REPO" --body-file "$RUNNER_TEMP/check-in.md"
+            gh issue comment "$number" --repo "$REPO" --body "Updated for $(date -u +%F)."
+          else
+            gh issue create --repo "$REPO" --title "HQ check-in" --label check-in --body-file "$RUNNER_TEMP/check-in.md"
+          fi

@@ -1,0 +1,17 @@
+{
+  "folder": "projects",
+  "required": ["schema", "id", "title", "state", "owner", "updated"],
+  "fields": {
+    "schema": { "type": "integer", "values": [1] },
+    "id": { "type": "slug" },
+    "title": { "type": "string" },
+    "state": { "type": "enum", "values": ["idea", "planned", "active", "paused", "done", "dropped"] },
+    "owner": { "type": "string" },
+    "priority": { "type": "integer" },
+    "repos": { "type": "list" },
+    "plan": { "type": "string" },
+    "started": { "type": "date" },
+    "target": { "type": "date" },
+    "updated": { "type": "date" }
+  }
+}

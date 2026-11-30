@@ -1,0 +1,54 @@
+# Changelog
+
+HQ uses semantic versions, and each release is tagged `v<version>` (such as `v0.1.0`). `.hq/version` in each repository says which version it was made from or last upgraded to.
+
+- **Major** (1.0 → 2.0): a change that needs a migration step, such as a new required front-matter field. Each one has a migration note below.
+- **Minor** (0.1 → 0.2): new files, tools or optional parts. No migration needed.
+- **Patch** (0.1.0 → 0.1.1): fixes and wording.
+
+Until 1.0, minor versions may also carry migration notes; read them before upgrading.
+
+## 0.2.0 (2026-11-30)
+
+- Upgrade path: `UPGRADING.md`, `prompts/upgrade.md`, `.hq/kernel-paths` and this changelog. Upgrades compare kernel files one by one and never overwrite company files.
+- Setup: fixes from the first timed run (file shapes taken from the example, bootstrap's changes in a short follow-up pull request, UNKNOWN explained, CODEOWNERS owner action); `docs/setup-timings.md` records timed runs.
+- Tools: `--root` needs a folder; `repos.yml` strictness only with `--check`; doctor checks that `COMPANY.md` is in git and that modules that are on have their rules.
+- Codex, Cursor and other agents: starter lines in `START-HERE.md` and fuller guidance in `SETUP.md` 3.3 (not yet tested).
+- Status page (optional): `tools/status-page.mjs` writes a self-contained `data/status.html` (in `.gitignore`); `docs/status-page.md` covers sharing it safely.
+- Modules: `modules/README.md`, `.hq/modules.yml`, and the software-delivery module (rules, compatibility template, start-workstream prompt). `AGENTS.md` reads the rules of modules that are on.
+- Modules: funding-watch (opportunities table, funding check prompt), sales-marketing (pipeline, content calendar, outreach drafts) and compliance (policy register, evidence log, review prompt), all off by default.
+- Protected files: `CLAUDE.md`, `modules/`, `prompts/`, `.hq/`, `tools/`, `package.json` and `.claude/` join the list.
+- Branch protection applies to admins too; doctor warns when it does not, and bootstrap offers to update it.
+- `.claude/settings.json` denies pushes to the default branch, pull request approvals (including through the API), `gh secret`, `gh variable`, `gh ruleset`, `gh auth token` and auto-merge, and asks before `gh api` PUT and PATCH and workflow runs.
+- Hardening: the start-of-day, morning brief and continuous check prompts read `PAUSE`, the autonomy level and the continuous-mode line from the remote default branch only; the check-in job runs only while the repository variable `HQ_CHECKIN` is `on`, which bootstrap sets and doctor checks; quoted outside text sits in a labelled fenced block; the AGENTS.md of a listed repository only adds restrictions; an upgrade records the tag SHAs and shows the changed code before running it.
+- Check-in: runs once each weekday at 08:07 UTC (change it in the workflow's cron line) and only while `HQ_CHECKIN` is `on`; bootstrap's `--checkin-time` option is gone.
+- Continuous mode (opt-in): `rules/scheduling.md` describes a recurring check that keeps work going, schedules its own next check and a backup, and resumes agents after a usage limit; `prompts/continuous-check.md`. Morning brief: `prompts/morning-brief.md`. START-HERE offers manual, morning brief and continuous mode.
+
+### Migration from 0.1.0
+
+A repository made from 0.1.0 has no upgrade prompt and no `.hq/kernel-paths` yet:
+
+1. Take `prompts/upgrade.md` from the 0.2.0 template and paste it with `<version>` as `0.2.0`. It uses the 0.2.0 kernel list for both versions: kernel files that still match their 0.1.0 content are replaced, files new in 0.2.0 are added, and files you changed, or your own files at paths new in 0.2.0, are shown to you first.
+2. Some company files gained lines in 0.2.0, and an upgrade does not change company files on its own. The upgrade pull request lists them for you to approve, or you can make them in a pull request you merge:
+   - `.hq/modules.yml`: new; copy the whole file from the template (every module `off`).
+   - `rules/autonomy.md`: the protected-files list now reads `AGENTS.md`, `CLAUDE.md`, `SECURITY.md`, `rules/`, `modules/`, `prompts/`, `.hq/`, `tools/`, `package.json`, `.claude/` and `.github/`.
+   - `.github/CODEOWNERS`: the `/.hq/schemas/` line becomes `/.hq/`, and `/modules/`, `/prompts/` and `/package.json` lines are added. Write them the same way as your other lines: with your username if you filled CODEOWNERS in, or as commented `@OWNER` placeholders if you have not yet.
+   - `.gitignore`: add `**/data/status.html`, so the status page is never committed.
+   - `rules/scheduling.md`: copy the "Continuous mode" and "Morning brief" sections and the "Continuous mode: off" line if you want them, the updated check-in paragraph under "The fallback at every tier" (it needs `HQ_CHECKIN` set to `on` and runs at 08:07 UTC), and the updated Tier 1 bullet that begins "Check the task's approval setting" (the 0.1.0 wording limits all scheduled work to reading and proposing).
+   - `README.md`: optional; the 0.2.0 template's table of pieces lists the new files, if you keep the template's README.
+3. After merging the upgrade, run `node tools/bootstrap.mjs`:
+   - say yes to updating branch protection, so it applies to admins too (it changes only that setting);
+   - if your check-in is on, say yes to setting the repository variable `HQ_CHECKIN` to `on` (or run `gh variable set HQ_CHECKIN --body on` yourself); without it, scheduled check-ins are skipped. The check-in runs once each weekday at 08:07 UTC; an old `checkin_time` in `.hq/setup.yml` is ignored, and the time is the cron line in `.github/workflows/check-in.yml`.
+
+## 0.1.0
+
+The first version.
+
+- Rules: `AGENTS.md`, `rules/core.md` (evidence, status ladder, review, owner gates, outside content, secrets, working mode), `rules/autonomy.md` (level 0 by default), `rules/scheduling.md`, `SECURITY.md`, `PAUSE.example`.
+- Setup: `START-HERE.md` (starter prompt, quick mode), `SETUP.md`, `tools/doctor.mjs`, `tools/bootstrap.mjs`.
+- Records: projects, plans, queue, decisions, workstreams, progress and handoffs, each with a template and a front-matter schema in `.hq/schemas/`; `tools/validate.mjs`.
+- Status: `tools/status.mjs` builds `STATUS.md`, `REPOS.md` and `data/status.json`.
+- GitHub: `validate`, `status` and `check-in` workflows, CODEOWNERS, pull request template; `.claude/settings.json` for Claude Code.
+- Example: `examples/acme-widgets/`.
+
+Migration: none.

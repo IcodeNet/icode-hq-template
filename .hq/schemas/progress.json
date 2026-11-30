@@ -1,0 +1,14 @@
+{
+  "folder": "progress",
+  "required": ["schema", "date", "project", "summary", "level", "evidence"],
+  "fields": {
+    "schema": { "type": "integer", "values": [1] },
+    "date": { "type": "date" },
+    "project": { "type": "slug" },
+    "summary": { "type": "string" },
+    "level": { "type": "enum", "values": ["planned", "in-progress", "committed-locally", "on-origin", "ci-verified", "reviewed", "merged", "e2e-verified", "complete"] },
+    "evidence": { "type": "list" },
+    "reviewed_by": { "type": "string" },
+    "untested": { "type": "list" }
+  }
+}

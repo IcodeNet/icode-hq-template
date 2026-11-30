@@ -1,0 +1,16 @@
+{
+  "folder": "queue",
+  "required": ["schema", "id", "kind", "title", "status", "recommended", "raised"],
+  "fields": {
+    "schema": { "type": "integer", "values": [1] },
+    "id": { "type": "slug" },
+    "kind": { "type": "enum", "values": ["decision", "owner-action", "review"] },
+    "title": { "type": "string" },
+    "status": { "type": "enum", "values": ["open", "answered", "adopted-default", "dropped"] },
+    "recommended": { "type": "string" },
+    "blocks": { "type": "list" },
+    "raised": { "type": "date" },
+    "answered": { "type": "date" },
+    "answer": { "type": "string" }
+  }
+}

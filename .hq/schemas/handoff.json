@@ -1,0 +1,10 @@
+{
+  "folder": "handoffs",
+  "required": ["schema", "date", "session", "next_step"],
+  "fields": {
+    "schema": { "type": "integer", "values": [1] },
+    "date": { "type": "date" },
+    "session": { "type": "string" },
+    "next_step": { "type": "string" }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "folder": "plans",
+  "required": ["schema", "id", "title", "project", "state", "updated"],
+  "fields": {
+    "schema": { "type": "integer", "values": [1] },
+    "id": { "type": "slug" },
+    "title": { "type": "string" },
+    "project": { "type": "slug" },
+    "state": { "type": "enum", "values": ["draft", "agreed", "in-progress", "done", "dropped"] },
+    "updated": { "type": "date" }
+  }
+}

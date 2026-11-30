@@ -1,0 +1,16 @@
+# Protected files: a pull request that changes them requests the owner's review.
+# Branch protection with code-owner review turned on makes that review required.
+# Replace OWNER with your GitHub username and remove the leading "# " on the
+# lines below. node tools/bootstrap.mjs offers to do this for you.
+#
+# /AGENTS.md    @OWNER
+# /CLAUDE.md    @OWNER
+# /SECURITY.md  @OWNER
+# /rules/       @OWNER
+# /.github/     @OWNER
+# /.claude/     @OWNER
+# /.hq/         @OWNER
+# /modules/     @OWNER
+# /prompts/     @OWNER
+# /package.json @OWNER
+# /tools/       @OWNER

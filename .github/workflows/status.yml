@@ -1,0 +1,42 @@
+name: status
+
+# Checks that STATUS.md, REPOS.md and data/status.json match the HQ files.
+# Nothing is pushed: the author runs node tools/status.mjs on their branch, so
+# every change still reaches main by a reviewed pull request.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: status-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generated files are up to date
+        run: node tools/status.mjs --check
+      - name: Example company is valid and up to date
+        if: hashFiles('examples/acme-widgets/repos.yml') != ''
+        run: |
+          node tools/validate.mjs --root examples/acme-widgets
+          node tools/status.mjs --root examples/acme-widgets --check
+      - name: Keep the status data for this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: status
+          path: data/status.json
+          retention-days: 14

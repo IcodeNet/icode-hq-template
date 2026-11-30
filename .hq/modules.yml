@@ -1,0 +1,6 @@
+# Optional modules this HQ uses. Turn one on by setting it to "on" and merging the
+# change by pull request. Each module's rules are in modules/<name>/rules.md.
+software-delivery: off
+funding-watch: off
+sales-marketing: off
+compliance: off

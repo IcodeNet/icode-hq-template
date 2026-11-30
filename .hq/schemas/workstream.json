@@ -1,0 +1,14 @@
+{
+  "folder": "workstreams",
+  "required": ["schema", "id", "project", "repo", "branch", "state"],
+  "fields": {
+    "schema": { "type": "integer", "values": [1] },
+    "id": { "type": "slug" },
+    "project": { "type": "slug" },
+    "repo": { "type": "string" },
+    "branch": { "type": "string" },
+    "state": { "type": "enum", "values": ["queued", "running", "in-review", "paused", "merged", "dropped"] },
+    "depends_on": { "type": "list" },
+    "pr": { "type": "string" }
+  }
+}

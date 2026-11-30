@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "as_of": "2026-01-21",
+  "paused": false,
+  "projects": [
+    {
+      "file": "projects/shop-relaunch.md",
+      "schema": 1,
+      "id": "shop-relaunch",
+      "title": "Shop relaunch",
+      "state": "active",
+      "owner": "Sam Rivera",
+      "priority": 1,
+      "repos": [
+        "acme-widgets/shop-site"
+      ],
+      "plan": "plans/shop-relaunch-v1.md",
+      "started": "2026-01-12",
+      "target": "2026-03-02",
+      "updated": "2026-01-21",
+      "plans": [
+        {
+          "id": "shop-relaunch-v1",
+          "state": "in-progress",
+          "file": "plans/shop-relaunch-v1.md"
+        }
+      ]
+    }
+  ],
+  "waiting": [
+    {
+      "file": "queue/2026-01-20-hosting.md",
+      "schema": 1,
+      "id": "q-001",
+      "kind": "decision",
+      "title": "Choose where the new shop is hosted",
+      "status": "open",
+      "recommended": "Option B, the shop platform's own hosting on the current plan",
+      "blocks": [
+        "shop-relaunch"
+      ],
+      "raised": "2026-01-20",
+      "answered": null,
+      "answer": null,
+      "waiting_days": 1
+    },
+    {
+      "file": "queue/2026-01-21-domain-access.md",
+      "schema": 1,
+      "id": "q-002",
+      "kind": "owner-action",
+      "title": "Give the shop-site repository a preview address",
+      "status": "open",
+      "recommended": "Add the preview address in the shop platform's settings",
+      "blocks": [],
+      "raised": "2026-01-21",
+      "answered": null,
+      "answer": null,
+      "waiting_days": 0
+    },
+    {
+      "file": "queue/2026-01-21-profile.md",
+      "schema": 1,
+      "id": "q-003",
+      "kind": "decision",
+      "title": "Finish the company profile",
+      "status": "open",
+      "recommended": "Answer the five remaining setup questions in the next session",
+      "blocks": [],
+      "raised": "2026-01-21",
+      "answered": null,
+      "answer": null,
+      "waiting_days": 0
+    }
+  ],
+  "workstreams": [
+    {
+      "file": "workstreams/product-pages.md",
+      "schema": 1,
+      "id": "product-pages",
+      "project": "shop-relaunch",
+      "repo": "acme-widgets/shop-site",
+      "branch": "feat/product-pages",
+      "state": "in-review",
+      "depends_on": [
+        "site-scaffold"
+      ],
+      "pr": "https://github.com/acme-widgets/shop-site/pull/4"
+    }
+  ],
+  "recent_progress": [
+    {
+      "file": "progress/2026-01-16-site-scaffold.md",
+      "schema": 1,
+      "date": "2026-01-16",
+      "project": "shop-relaunch",
+      "summary": "Shop site scaffold merged",
+      "level": "ci-verified",
+      "evidence": [
+        "pr https://github.com/acme-widgets/shop-site/pull/2",
+        "ci https://github.com/acme-widgets/shop-site/actions/runs/1001"
+      ],
+      "reviewed_by": "independent review session",
+      "untested": [
+        "older Android browsers"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": 1,
+      "title": "Agents propose, people merge",
+      "status": "accepted",
+      "date": "2026-01-12",
+      "file": "decisions/0001-start-at-level-0.md"
+    }
+  ],
+  "last_handoff": {
+    "file": "handoffs/2026-01-21.md",
+    "schema": 1,
+    "date": "2026-01-21",
+    "session": "local Claude Code session",
+    "next_step": "Address the product-pages review findings on feat/product-pages, then ask for a re-review"
+  },
+  "repos": [
+    {
+      "name": "acme-widgets/hq",
+      "purpose": "This head office",
+      "default_branch": "main",
+      "ci": "validate, status",
+      "status": "active",
+      "autonomy": "0"
+    },
+    {
+      "name": "acme-widgets/shop-site",
+      "purpose": "The new online shop front",
+      "default_branch": "main",
+      "ci": "build, test",
+      "status": "active",
+      "autonomy": "0"
+    }
+  ]
+}

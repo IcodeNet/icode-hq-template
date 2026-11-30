@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "as_of": null,
+  "paused": false,
+  "projects": [],
+  "waiting": [],
+  "workstreams": [],
+  "recent_progress": [],
+  "decisions": [],
+  "last_handoff": null,
+  "repos": []
+}

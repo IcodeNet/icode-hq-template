@@ -1,0 +1,7 @@
+Rename this file to PAUSE (no extension) to stop all agent work in this repository.
+
+While PAUSE exists, every agent session stops at the first step of AGENTS.md:
+it does no work, starts no agents and schedules nothing.
+
+Rename it back to PAUSE.example, or delete PAUSE, to let work continue.
+Only the owner creates or removes PAUSE.

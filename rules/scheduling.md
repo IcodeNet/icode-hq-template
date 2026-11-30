@@ -1,0 +1,83 @@
+# Scheduling
+
+A repository cannot start agents. Something outside it has to: a person, an agent product's scheduler, or a GitHub Action. HQ works at every tier, and nothing is scheduled until the owner says yes.
+
+**Current tier: 0 (manual). Continuous mode: off.** The owner changes this line when a schedule is set up, and records each schedule's name and time below.
+
+## The fallback at every tier: the check-in issue
+
+`.github/workflows/check-in.yml` runs each weekday. When the repository variable `HQ_CHECKIN` is `on` and `.hq/setup.yml` says `checkin: on`, it opens one issue titled "HQ check-in", or updates the open one, with the open queue items and their age, the workstreams in flight, the latest handoff's next step, and the prompt to paste. GitHub notifies the owner. It runs no model and needs no key. While on, it runs once each weekday at 08:07 UTC (change the time in the workflow's cron line) and posts once a day; on a private repository GitHub counts a run as at least one minute of the plan's Actions allowance. While `HQ_CHECKIN` is not `on`, scheduled runs are skipped and use nothing. Turn it on with `node tools/bootstrap.mjs`.
+
+## Tier 0: manual
+
+The owner pastes `prompts/start-of-day.md` at the start of a working session and `prompts/end-of-session.md` at the end. This works with every agent product.
+
+## Tier 1: the agent product's own scheduler
+
+If your agent product offers scheduled tasks, one weekday task that runs `prompts/start-of-day.md` is enough.
+
+- Each run starts fresh and reads the repository. That is what HQ is for: the notes carry the state.
+- Check the task's approval setting. A run that waits for an approval with nobody there does nothing. Keep a start-of-day task to reading, proposing and opening pull requests; continuous mode (below) does more, within `rules/autonomy.md`.
+- A run that stops on a usage limit writes where it stopped and the exact next step in its handoff note. Resuming automatically after the reset is a feature of some products; where it exists, record how it is set up below.
+
+## Continuous mode (opt-in, Tier 1)
+
+Continuous mode keeps work moving without anyone starting each session. A recurring check runs `prompts/continuous-check.md`, does the next unblocked work, and makes sure the next check is already scheduled before it ends.
+
+It is off until the owner says yes. Every check spends usage, including checks that find nothing to do: an hourly check with its backup is up to about 48 runs a day. Set a usage or spending cap in your agent product first, and keep the autonomy level at 0 unless you have decided otherwise. To turn it on, the owner merges a pull request that changes the line above to "Continuous mode: on" (this file is under `rules/`, so a person merges it), then sets up the first check.
+
+**What each check does** (the full steps are in the prompt):
+
+1. Fetches the remote and reads `PAUSE`, the autonomy level and the "Continuous mode" line above only from the default branch on the remote, never from its own clone or branch. Checks for `PAUSE` first. While it exists, the check does nothing except report that HQ is paused, and schedules no further checks. Removing `PAUSE` does not restart the chain; the owner restarts it, or the next morning brief does.
+2. Checks that this file says "Continuous mode: on". If it does not, the check schedules nothing and stops, so turning the line off ends the chain.
+3. Marks its start on an open GitHub issue labelled `continuous`. If another check started (or last said it is still running) less than 40 minutes ago and has not marked itself finished, this check does not work: it only confirms the schedule. A long check refreshes its marker every 30 minutes, so two checks never work at once. Only markers from the account the checks run as count.
+4. Reads the state (status, open queue, latest handoff, open pull requests and CI), verifying from the source.
+5. Works on the next unblocked items within the caps in `rules/core.md`: at most two agents, reviews by a separate session, fixes, and merges only where `rules/autonomy.md` allows, never a protected file. At level 0 it leaves ready pull requests for the owner and says so in the queue.
+6. Records progress, queue changes and a handoff note with the exact next step, and marks itself finished on the issue.
+7. **Keeps the chain alive:** the repository never has more than two future checks: the next one (usually in an hour) and a backup 30 minutes after that. A check creates only the missing ones, and none if two exist, so a missed or failed check never breaks the chain and checks never pile up.
+
+**When work stops on a usage limit:** the check records the reset time and which agents stopped, schedules a one-off wake-up two minutes after the reset unless one already exists, and on waking resumes each stopped agent where it stopped, at most two and never a duplicate. If the limit still applies, it tries again 15 minutes later. It does not ask the owner.
+
+**When the chain ends:** when nothing is unblocked and nothing is in flight, the check tells the owner what is waiting for them (through the queue, and the check-in issue if it is on) and schedules nothing further. The owner restarts it by saying so, or by the next morning brief.
+
+**Keep the scheduler able to run:** if scheduled tasks run on a computer (rather than in the cloud), that computer must stay awake while work runs. On macOS, `caffeinate -i` in a terminal keeps it awake until you stop it.
+
+**Record it:** add each recurring check, and the morning brief, under "Schedules in use" below and as a `schedule:` line in `.hq/setup.yml`, by pull request.
+
+### Morning brief
+
+A weekday scheduled task that runs `prompts/morning-brief.md`: a short stand-up across the work (done since yesterday, in progress, blocked, each with its link) and the owner's tasks for today, split into **Only you** (decisions, approvals, accounts, payments) and **Together** (questions where the owner needs to clarify something), deadlines first. It only reads and reports. Its one action: when continuous mode is on, `PAUSE` does not exist, there is unblocked work and no check is scheduled, it schedules the next check.
+
+## Tier 2: a headless agent from a GitHub Action
+
+A workflow on a cron can run an agent non-interactively with an API key stored as a repository secret. This spends money on every run and gives an unattended agent access to the repository, so:
+
+- it is off by default and not part of the quick start;
+- it uses the standard model and one agent only;
+- the agent never merges at autonomy level 0, and a workflow that runs it never triggers on content from people outside the company (issues, comments, forks);
+- the owner sets a monthly spending limit with the API provider before turning it on.
+
+## Local timer (Claude Code)
+
+A system timer can run Claude Code non-interactively with the start-of-day prompt. Check your installed version's help for its non-interactive flag before relying on it (`claude --help`). This spends usage on every run.
+
+- **macOS or Linux (cron):** `crontab -e`, then a weekday line such as
+  `40 8 * * 1-5 cd /path/to/my-company-hq && claude -p "$(cat prompts/start-of-day.md)" >> .hq/local-run.log 2>&1`
+- **Windows (Task Scheduler):** create a basic task, weekly on weekdays, that runs `claude` with the same arguments in the repository folder.
+
+`.hq/local-run.log` is already in `.gitignore`.
+
+A local timer runs an agent unattended with your own login, so:
+
+- never add flags that skip permission prompts or approvals;
+- keep the prompt to reading, proposing and opening pull requests;
+- set a usage or spending cap in your agent product first;
+- `PAUSE` stops it: the first step of every run checks for it.
+
+## Schedules in use
+
+None.
+
+<!-- Example:
+- Weekday start of day: agent product scheduled task "HQ start of day", 08:40 Europe/London, set up 2026-01-20 (decision 0003)
+-->
