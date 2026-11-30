@@ -1,6 +1,6 @@
 # Morning brief
 
-The prompt for a weekday scheduled task, or for pasting at the start of the day. It only reads and reports.
+The prompt for a weekday scheduled task, or for pasting at the start of the day. It reads and reports, and refreshes the git-ignored data/status.html; it changes nothing else.
 
 ```text
 Write my HQ morning brief.

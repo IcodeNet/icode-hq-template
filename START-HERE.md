@@ -32,8 +32,9 @@ It was created from the HQ template (icode-hq-template).
    projects, decisions waiting, work in flight and the latest handoff. It is git-ignored
    and stays on this machine. Tell me the one command to open it. If my agent product can
    keep a private chat or a private live page, offer to set up one status chat that only
-   shows this view and refreshes it from the default branch; set it up only after I say
-   yes, and never publish the page anywhere public (docs/status-page.md).
+   shows this view, refreshed from the default branch when I ask or when another session
+   prompt runs, never on its own schedule; set it up only after I say yes, and never
+   publish the page anywhere public (docs/status-page.md).
 7. Explain the ways HQ can call me back (rules/scheduling.md): manual, the check-in issue,
    a morning brief, and continuous mode, which keeps work going on a schedule. Say which
    ones my agent product supports. Do not set any of them up.

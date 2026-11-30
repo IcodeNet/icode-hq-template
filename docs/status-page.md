@@ -23,4 +23,4 @@ The page shows the same projects, decisions, work and progress as `STATUS.md`, a
 
 The starter prompt builds this page at the end of setup, and the end-of-session prompt and the morning brief rebuild it, so it stays current. Open it with `open data/status.html` (macOS), `xdg-open data/status.html` (Linux) or `start data/status.html` (Windows).
 
-If your agent product can keep a private chat or a private live page, the starter prompt offers to set up one **status chat** that only shows this view and refreshes it from the default branch. It is set up only after you say yes. The rules above still apply: the chat or page stays private to you, and it is never published on a public site.
+If your agent product can keep a private chat or a private live page, the starter prompt offers to set up one **status chat** that only shows this view. It refreshes from the default branch when you ask, or when the end-of-session prompt or morning brief runs; it never runs on a schedule of its own. It is set up only after you say yes. The rules above still apply: the chat or page stays private to you, and it is never published on a public site.
