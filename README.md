@@ -37,6 +37,7 @@ You need: a GitHub account, git, the `gh` CLI signed in, Node 20 or later, and a
 2. Clone your new repository and open it in your agent.
 3. Open `START-HERE.md`, copy the starter prompt for your agent, and paste it.
 4. Answer the interview questions. Review the pull request the agent opens, then merge it yourself.
+5. Open your status view: `node tools/status-page.mjs`, then open `data/status.html`. The agent can also set up a private status chat that shows it.
 
 `SETUP.md` covers the full setup, including branch protection and the checks.
 
