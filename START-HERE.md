@@ -28,10 +28,17 @@ It was created from the HQ template (icode-hq-template).
    where it is an action. Copy the front-matter from each folder's _template.md, then run
    node tools/validate.mjs and fix anything it reports, and node tools/status.mjs to
    rebuild STATUS.md and REPOS.md.
-6. Explain the ways HQ can call me back (rules/scheduling.md): manual, the check-in issue,
+6. Run node tools/status-page.mjs to write data/status.html, the one-page view of my
+   projects, decisions waiting, work in flight and the latest handoff. It is git-ignored
+   and stays on this machine. Tell me the one command to open it. If my agent product can
+   keep a private chat or a private live page, offer to set up one status chat that only
+   shows this view, refreshed from the default branch when I ask or when another session
+   prompt runs, never on its own schedule; set it up only after I say yes, and never
+   publish the page anywhere public (docs/status-page.md).
+7. Explain the ways HQ can call me back (rules/scheduling.md): manual, the check-in issue,
    a morning brief, and continuous mode, which keeps work going on a schedule. Say which
    ones my agent product supports. Do not set any of them up.
-7. Put all of this on a new branch and open one pull request. Do not merge it.
+8. Put all of this on a new branch and open one pull request. Do not merge it.
    Write a handoff note in handoffs/ with the exact next step. After I merge it, my next
    step is node tools/bootstrap.mjs; then open a short pull request with the
    .hq/setup.yml it writes and any change it makes to .github/CODEOWNERS.
@@ -82,7 +89,8 @@ regular check-in, tell me which prompt to paste each morning; do not assume a sc
 
 1. Read the pull request. Change anything that is wrong by asking the agent, or edit it yourself.
 2. Merge it.
-3. Choose how work continues (`rules/scheduling.md`):
+3. Open your status view: `node tools/status-page.mjs`, then open `data/status.html` in a browser. If you said yes to a status chat, that chat shows the same view and keeps it current. See `docs/status-page.md`.
+4. Choose how work continues (`rules/scheduling.md`):
    - **Manual:** paste `prompts/start-of-day.md` when you start work.
    - **Morning brief:** a weekday scheduled task running `prompts/morning-brief.md`, with a stand-up and your tasks for the day.
    - **Continuous mode:** a recurring scheduled task running `prompts/continuous-check.md`. Each check does the next unblocked work, resumes agents after a usage limit, and schedules the next check and a backup, so work keeps going until nothing is unblocked. To turn it on, set a usage cap in your agent product, then ask the agent to open a pull request that sets "Continuous mode: on" in `rules/scheduling.md`; merge it yourself, and the agent sets up the first check.

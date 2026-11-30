@@ -8,6 +8,10 @@ HQ uses semantic versions, and each release is tagged `v<version>` (such as `v0.
 
 Until 1.0, minor versions may also carry migration notes; read them before upgrading.
 
+## 0.2.1 (2026-11-30)
+
+- Status view: the starter prompt builds `data/status.html` at the end of setup, tells you how to open it, and offers one private status chat that only shows this view, set up only after you say yes. The end-of-session prompt and the morning brief rebuild the page. `docs/status-page.md` gains a "Your status view" section and START-HERE's next steps list it. No migration needed.
+
 ## 0.2.0 (2026-11-30)
 
 - Upgrade path: `UPGRADING.md`, `prompts/upgrade.md`, `.hq/kernel-paths` and this changelog. Upgrades compare kernel files one by one and never overwrite company files.

@@ -1,6 +1,6 @@
 # Morning brief
 
-The prompt for a weekday scheduled task, or for pasting at the start of the day. It only reads and reports.
+The prompt for a weekday scheduled task, or for pasting at the start of the day. It reads and reports, and refreshes the git-ignored data/status.html; it changes nothing else.
 
 ```text
 Write my HQ morning brief.
@@ -18,7 +18,9 @@ Write my HQ morning brief.
    top.
 2. Read STATUS.md, the open items in queue/, progress/ entries since yesterday morning,
    the latest handoff note, and the open pull requests with their CI state. Verify from
-   the source; do not trust a note on its own.
+   the source; do not trust a note on its own. Then run node tools/status-page.mjs so
+   data/status.html matches (the file is git-ignored and is the only thing this run
+   writes), and mention the command to open it. If a status chat is set up, refresh it.
 3. Stand-up, one short block per project: done since yesterday, in progress today,
    blocked. Every line links to its pull request, commit or file. Facts only.
 4. My tasks today, deadlines first, each with why it matters today and the single next

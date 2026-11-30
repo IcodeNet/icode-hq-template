@@ -46,7 +46,7 @@ It is off until the owner says yes. Every check spends usage, including checks t
 
 ### Morning brief
 
-A weekday scheduled task that runs `prompts/morning-brief.md`: a short stand-up across the work (done since yesterday, in progress, blocked, each with its link) and the owner's tasks for today, split into **Only you** (decisions, approvals, accounts, payments) and **Together** (questions where the owner needs to clarify something), deadlines first. It only reads and reports. Its one action: when continuous mode is on, `PAUSE` does not exist, there is unblocked work and no check is scheduled, it schedules the next check.
+A weekday scheduled task that runs `prompts/morning-brief.md`: a short stand-up across the work (done since yesterday, in progress, blocked, each with its link) and the owner's tasks for today, split into **Only you** (decisions, approvals, accounts, payments) and **Together** (questions where the owner needs to clarify something), deadlines first. It reads and reports, and refreshes the git-ignored `data/status.html`; it changes nothing else. Its one other action: when continuous mode is on, `PAUSE` does not exist, there is unblocked work and no check is scheduled, it schedules the next check.
 
 ## Tier 2: a headless agent from a GitHub Action
 
