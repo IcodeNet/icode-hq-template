@@ -181,6 +181,14 @@ test('bootstrap: installs the hook, records choices, and is idempotent', async (
   assert.ok(second.log.some((l) => /already up to date/.test(l.message)));
 });
 
+test('bootstrap: keeps a template line in .hq/setup.yml when it rewrites the file', async () => {
+  const dir = makeRepo();
+  writeFileSync(join(dir, '.hq', 'setup.yml'), 'template: example-org/hq-template-fork\n');
+  await bootstrap(dir, { answer: 'yes', gh: fakeGh(dir) });
+  assert.match(readFileSync(join(dir, '.hq', 'setup.yml'), 'utf8'), /^template: example-org\/hq-template-fork$/m);
+  assert.equal(readSetup(dir).template, 'example-org/hq-template-fork');
+});
+
 test('bootstrap: without a terminal or --yes, the check-in stays off', async () => {
   const dir = makeRepo();
   const { ownerActions } = await bootstrap(dir, { gh: fakeGh(dir) });
