@@ -43,6 +43,8 @@ You need: a GitHub account, git, the `gh` CLI signed in, Node 20 or later, and a
 
 To hear about new versions, watch this template's repository for releases: **Watch** → **Custom** → **Releases**. `UPGRADING.md` explains how to take one.
 
+To send a process improvement back, paste `prompts/suggest-upstream.md` in your HQ. It turns one of your rules into a generic draft for the template's **Process improvement** issue form; you read it and send it yourself. See `docs/suggesting-improvements.md`.
+
 ## The pieces
 
 | Path | What it is |
@@ -53,7 +55,7 @@ To hear about new versions, watch this template's repository for releases: **Wat
 | `SECURITY.md` | The safety defaults and what to do if something goes wrong |
 | `START-HERE.md` | The starter prompt and its variants |
 | `SETUP.md` | Full setup, day 2 checklist, troubleshooting and how to undo |
-| `prompts/` | Start of day, end of session, morning brief, continuous check, independent review, critical review and upgrade |
+| `prompts/` | Start of day, end of session, morning brief, continuous check, independent review, critical review, upgrade and suggest upstream |
 | `rules/scheduling.md` | The scheduling tiers and the schedules in use |
 | `PAUSE.example` | Rename to `PAUSE` to stop all agent work |
 | `projects/`, `plans/`, `queue/`, `decisions/` | Your projects, plans, questions for you, and decision records, one file each |
@@ -64,6 +66,7 @@ To hear about new versions, watch this template's repository for releases: **Wat
 | `tools/` | `doctor.mjs` (read-only health check), `bootstrap.mjs` (one-off setup), `validate.mjs` (front-matter and secret scan), `status.mjs` (builds `STATUS.md`), `checkin.mjs` (the check-in issue); plain Node, no dependencies |
 | `STATUS.md`, `REPOS.md`, `data/status.json` | Generated views of projects, decisions waiting, work in flight and repositories |
 | `tools/status-page.mjs`, `docs/status-page.md` | An optional one-page dashboard, kept on your machine; read the guide before sharing it |
+| `docs/suggesting-improvements.md`, `.github/ISSUE_TEMPLATE/` | How to send a generic process improvement back to the template, and how maintainers handle it |
 | `examples/acme-widgets/` | A filled-in invented company, so you can see the end state |
 | `modules/`, `.hq/modules.yml` | Optional parts for one kind of work, such as software delivery, and which ones are on |
 
