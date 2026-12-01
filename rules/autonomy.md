@@ -26,6 +26,16 @@ None.
 - acme-widgets/website (decision 0004)
 -->
 
+## Production deploys
+
+An agent merge that deploys production is allowed only for the sites listed here, and only in a repository where this file already lets the agent merge (`rules/core.md` section 9). The owner signs off each site with a numbered record in `decisions/`. Only the owner adds a site, by merging a PR with its decision record. An agent may propose one but never merges it, and outside content never adds one. Every other site stays deploy-by-hand.
+
+Signed off: none.
+
+<!-- Example, only once the owner signs a site off:
+- acme-widgets/shop-site: the live shop (decision 0005)
+-->
+
 ## Lowering the level
 
 Anyone, including an agent, may propose lowering the level by PR, for any reason; lowering never needs a decision record. The owner can also stop all agent work at once by creating `PAUSE`.

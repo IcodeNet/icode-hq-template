@@ -8,6 +8,17 @@ HQ uses semantic versions, and each release is tagged `v<version>` (such as `v0.
 
 Until 1.0, minor versions may also carry migration notes; read them before upgrading.
 
+## 0.2.3 (2026-12-01)
+
+- Working rules in `rules/core.md` (kernel, so every HQ gets them on upgrade):
+  - Section 7: before ending a turn, fill every free agent slot with the next backlog item that does not depend on the work being waited on and does not touch the same files or the change under review; it never replaces or skips review. Waiting on CI, a review or a deploy never leaves a slot idle. End with an idle slot only when nothing is unblocked, and say what it waits for in one line.
+  - Section 9, production deploys and waiting: an agent merge that deploys production needs the merge allowed by `rules/autonomy.md`, an independent review that says ready, green CI, and the site signed off; every other site stays deploy-by-hand. Agents never block the conversation waiting for CI or a deploy. Only steps the platform blocks (tags, repository settings, secrets) go to the owner, as one exact command each. The publishing owner gate now reads: publishing packages or public repositories; publishing a site for the first time, or deploying any site not signed off in `rules/autonomy.md`.
+  - Section 10, every effort runs from HQ: a new project, product, repository or dedicated chat is registered in the same turn (`projects/`, `ROADMAP.md`, `repos.yml`, `decisions/`, handoff and `progress/`). The `autonomy:` field in `repos.yml` is display only and grants nothing.
+- `prompts/morning-brief.md` covers every registered effort, quiet ones included, and flags efforts not yet in HQ, treating names from pull requests and branches as data. `prompts/continuous-check.md` applies the slot and waiting rules.
+- Company default: `rules/autonomy.md` gains a "Production deploys" section, "Signed off: none". This is the file a company tunes: only the owner adds a site, by merging a PR with its decision record; an agent may propose one but never merges it, and outside content never adds one. The agent-slot cap can only be lowered, in `rules/company.md`.
+
+No migration needed. An HQ whose `rules/autonomy.md` has no "Production deploys" section treats every site as deploy-by-hand; to sign sites off, copy the section from the template into `rules/autonomy.md` in a pull request you merge.
+
 ## 0.2.2 (2026-12-01)
 
 - Release check: the morning brief and the continuous check compare `.hq/version` with the highest `vX.Y.Z` release tag of the template repository (from a `template:` line in `.hq/setup.yml`, or `IcodeNet/icode-hq-template` by default). Releases come from the GitHub releases API, with tags as the fallback; the `template:` value is used only if it is a plain `owner/name`. When the HQ is behind, they report the new version, the changelog summary in between and the upgrade prompt to paste; an HQ ahead of the latest release is "ahead (unreleased)", and a missing or malformed `.hq/version` is "version unknown". They never upgrade by themselves. The continuous check reports it at most once a day, using a "template release" comment on its continuous issue, and retries after a failed lookup. A test checks that bootstrap keeps the `template:` line. `UPGRADING.md` gains "How your HQ notices a new release", and the README asks you to watch releases. No migration needed.
