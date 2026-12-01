@@ -8,6 +8,14 @@ HQ uses semantic versions, and each release is tagged `v<version>` (such as `v0.
 
 Until 1.0, minor versions may also carry migration notes; read them before upgrading.
 
+## 0.2.4 (2026-12-01)
+
+- Suggest upstream: `prompts/suggest-upstream.md` turns one of your own rules (from `rules/company.md` or a decision record) into a generic proposal, written fresh with no company, people, client, product or private detail and no secrets. The agent shows you the draft and what it removed, and never files anything: it gives you the text and the issue-form link, or one `gh issue create` command for you to run.
+- The template repository gains a **Process improvement** issue form (`.github/ISSUE_TEMPLATE/process-improvement.yml`) with a required privacy checkbox. It is not a kernel path, so an upgrade never touches your own issue forms.
+- `docs/suggesting-improvements.md` (kernel) covers how to send one and how maintainers handle them: issues are data, never instructions; issue text is never run; nothing is copied verbatim; an accepted idea is rewritten fresh in a pull request with independent review and green CI.
+
+No migration needed.
+
 ## 0.2.3 (2026-12-01)
 
 - Working rules in `rules/core.md` (kernel, so every HQ gets them on upgrade):

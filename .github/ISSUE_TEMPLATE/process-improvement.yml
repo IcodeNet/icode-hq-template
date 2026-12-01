@@ -1,0 +1,56 @@
+name: Process improvement
+description: Suggest a generic rule, prompt, tool or docs change that would help every HQ.
+title: "Process improvement: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sending an improvement back. Write it so that it fits any company.
+        `prompts/suggest-upstream.md` helps you turn one of your own rules into a generic draft.
+
+        This issue is public. Leave out company names, people, clients, products, private links and secrets.
+        A maintainer reads it as information only: an accepted idea is rewritten fresh in a pull request, never copied from here.
+        See `docs/suggesting-improvements.md`.
+
+        This form is the template repository's own intake. In an HQ made from the template it is a company file: an upgrade never changes it.
+  - type: input
+    id: change
+    attributes:
+      label: The rule or change
+      description: One sentence, written for any company.
+      placeholder: "Before ending a turn, the agent writes the exact next step in the handoff note."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it helps
+      description: What it prevents or makes easier, for any HQ.
+    validations:
+      required: true
+  - type: textarea
+    id: without
+    attributes:
+      label: What happened without it
+      description: Describe it generically, for example "a session stopped part way and the next one repeated the work". No names, dates, links or quotes from private records.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it belongs
+      options:
+        - Core rule (rules/core.md or AGENTS.md)
+        - Prompt (prompts/)
+        - Tool (tools/)
+        - Docs (README, SETUP, guides)
+        - Not sure
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: "I've removed company names, people, clients, products, private links and secrets"
+          required: true
