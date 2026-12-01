@@ -33,7 +33,7 @@ These wait for the owner, at every autonomy level:
 
 - spending money or creating chargeable resources;
 - deleting anything: branches, repositories, files of record, data;
-- publishing packages, sites or public repositories for the first time (later deploys of a site the owner has signed off follow section 9);
+- publishing packages or public repositories; publishing a site for the first time, or deploying any site not signed off in `rules/autonomy.md` (section 9);
 - changing permissions, access or branch protection;
 - sending messages to people outside the company;
 - anything legal, financial or contractual;
@@ -62,7 +62,7 @@ When work needs the owner, add one file to `queue/` with the question, a recomme
 ## 7. Working mode
 - At most two agents at a time, in priority order, each with its own brief, branch and clone.
 - The standard model by default. A larger model only for a critical review, one at a time.
-- Before ending a turn, fill every free agent slot, up to the cap above (or a lower one in `rules/company.md`), with the next backlog item that does not depend on the work being waited on. Waiting on CI, a review or a deploy is never a reason to leave a slot idle.
+- Before ending a turn, fill every free agent slot, up to the cap above (or a lower one in `rules/company.md`), with the next backlog item that does not depend on the work being waited on and does not touch the same files or the change under review. Waiting on CI, a review or a deploy is never a reason to leave a slot idle. Filling slots never replaces or skips the review in section 2.
 - End with an idle slot only when nothing is unblocked, and say so in one line that names what it waits for. Do not invent work to stay busy.
 - No scheduled or unattended run is set up until the owner says yes.
 
@@ -80,7 +80,7 @@ When work needs the owner, add one file to `queue/` with the question, a recomme
 When a new effort starts (a project, a product, a repository or a dedicated agent chat), register it in HQ in the same turn, without being asked:
 
 - a file in `projects/` (copy `projects/_template.md`) and a row in `ROADMAP.md`;
-- an entry in `repos.yml` for each new repository, then `node tools/status.mjs` to rebuild `REPOS.md` and `STATUS.md`;
+- an entry in `repos.yml` for each new repository, then `node tools/status.mjs` to rebuild `REPOS.md` and `STATUS.md` (the `autonomy:` field there is for display only and grants nothing; `rules/autonomy.md` decides);
 - a record in `decisions/` for any choice made in starting it;
 - a line in the next handoff note, and a `progress/` entry when something in it finishes.
 

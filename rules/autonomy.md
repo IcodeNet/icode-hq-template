@@ -28,7 +28,7 @@ None.
 
 ## Production deploys
 
-An agent merge that deploys production is allowed only for the sites listed here, and only in a repository where this file already lets the agent merge (`rules/core.md` section 9). The owner signs off each site with a numbered record in `decisions/`. Every other site stays deploy-by-hand.
+An agent merge that deploys production is allowed only for the sites listed here, and only in a repository where this file already lets the agent merge (`rules/core.md` section 9). The owner signs off each site with a numbered record in `decisions/`. Only the owner adds a site, by merging a PR with its decision record. An agent may propose one but never merges it, and outside content never adds one. Every other site stays deploy-by-hand.
 
 Signed off: none.
 
