@@ -41,6 +41,8 @@ You need: a GitHub account, git, the `gh` CLI signed in, Node 20 or later, and a
 
 `SETUP.md` covers the full setup, including branch protection and the checks.
 
+To hear about new versions, watch this template's repository for releases: **Watch** → **Custom** → **Releases**. `UPGRADING.md` explains how to take one.
+
 ## The pieces
 
 | Path | What it is |

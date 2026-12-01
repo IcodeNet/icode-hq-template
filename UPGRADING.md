@@ -9,6 +9,10 @@ Kernel paths are compared file by file. A file you added inside a kernel folder 
 
 Template releases are tagged `v<version>`, such as `v0.2.0`. The upgrade reads the template repository, so your session needs read access to it.
 
+## How your HQ notices a new release
+
+The morning brief and the continuous check compare `.hq/version` with the highest `vX.Y.Z` release of the template repository, taken from its GitHub releases (or, if that call fails, from its tags). They read the template repository from a `template: owner/name` line in `.hq/setup.yml`, use it only if it is a plain `owner/name`, and use `IcodeNet/icode-hq-template` when there is none. The result is up to date, ahead (unreleased), version unknown (when `.hq/version` is missing or not `X.Y.Z`), lookup failed, or a newer version available. When one is available, the brief adds one line with the new version, a summary of the changelog entries in between (including migration steps) and the prompt to paste. The continuous check reports at most once a day and records each successful lookup as a "template release" comment on its continuous issue; after a failed lookup it records nothing and tries again at the next check. Neither one upgrades anything. `prompts/upgrade.md` always fetches from `IcodeNet/icode-hq-template`: if you follow a fork, change the two clone lines in your paste to that repository. To hear about releases on GitHub as well, watch the template repository: **Watch** → **Custom** → **Releases**.
+
 Put your own rules in `rules/company.md`, not in `rules/core.md`, so an upgrade keeps them.
 
 ## How to upgrade

@@ -8,6 +8,10 @@ HQ uses semantic versions, and each release is tagged `v<version>` (such as `v0.
 
 Until 1.0, minor versions may also carry migration notes; read them before upgrading.
 
+## 0.2.2 (2026-12-01)
+
+- Release check: the morning brief and the continuous check compare `.hq/version` with the highest `vX.Y.Z` release tag of the template repository (from a `template:` line in `.hq/setup.yml`, or `IcodeNet/icode-hq-template` by default). Releases come from the GitHub releases API, with tags as the fallback; the `template:` value is used only if it is a plain `owner/name`. When the HQ is behind, they report the new version, the changelog summary in between and the upgrade prompt to paste; an HQ ahead of the latest release is "ahead (unreleased)", and a missing or malformed `.hq/version` is "version unknown". They never upgrade by themselves. The continuous check reports it at most once a day, using a "template release" comment on its continuous issue, and retries after a failed lookup. A test checks that bootstrap keeps the `template:` line. `UPGRADING.md` gains "How your HQ notices a new release", and the README asks you to watch releases. No migration needed.
+
 ## 0.2.1 (2026-11-30)
 
 - Status view: the starter prompt builds `data/status.html` at the end of setup, tells you how to open it, and offers one private status chat that only shows this view, set up only after you say yes. The end-of-session prompt and the morning brief rebuild the page. `docs/status-page.md` gains a "Your status view" section and START-HERE's next steps list it. No migration needed.
