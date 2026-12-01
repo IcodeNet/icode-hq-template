@@ -52,5 +52,5 @@ body:
     attributes:
       label: Privacy check
       options:
-        - label: "I've removed company names, people, clients, private links and secrets"
+        - label: "I've removed company names, people, clients, products, private links and secrets"
           required: true
