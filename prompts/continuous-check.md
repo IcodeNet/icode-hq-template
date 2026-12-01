@@ -62,6 +62,9 @@ Run an HQ continuous check in this repository.
    agents, small pull requests, each reviewed by a separate session; fix findings; merge
    only where the autonomy level from step 1 allows, and never a protected file. At
    level 0, leave ready pull requests for me and add a queue item listing them.
+   Never wait in the foreground for CI, a review or a deploy: fill every free agent
+   slot with the next item that does not depend on it, and check back next time. Register
+   any new effort in HQ as rules/core.md section 10 says.
 8. Record finished items in progress/, update queue/, and write a handoff note with the
    exact next step. Run node tools/validate.mjs and node tools/status.mjs. Comment
    "check finished <UTC time>" on the continuous issue.

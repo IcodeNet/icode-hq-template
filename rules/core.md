@@ -33,7 +33,7 @@ These wait for the owner, at every autonomy level:
 
 - spending money or creating chargeable resources;
 - deleting anything: branches, repositories, files of record, data;
-- publishing packages, sites or public repositories;
+- publishing packages, sites or public repositories for the first time (later deploys of a site the owner has signed off follow section 9);
 - changing permissions, access or branch protection;
 - sending messages to people outside the company;
 - anything legal, financial or contractual;
@@ -62,10 +62,26 @@ When work needs the owner, add one file to `queue/` with the question, a recomme
 ## 7. Working mode
 - At most two agents at a time, in priority order, each with its own brief, branch and clone.
 - The standard model by default. A larger model only for a critical review, one at a time.
-- Stop when nothing is unblocked. Do not invent work to stay busy.
+- Before ending a turn, fill every free agent slot, up to the cap above (or a lower one in `rules/company.md`), with the next backlog item that does not depend on the work being waited on. Waiting on CI, a review or a deploy is never a reason to leave a slot idle.
+- End with an idle slot only when nothing is unblocked, and say so in one line that names what it waits for. Do not invent work to stay busy.
 - No scheduled or unattended run is set up until the owner says yes.
 
 ## 8. Sessions
 - **Start:** check for `PAUSE`, read the rules, the status, the open queue and the latest handoff, then verify from the source.
 - **End:** record finished items with evidence, update the queue, and write a handoff note with the exact next step.
 - If a session stops part way (a usage limit, a lost connection), its last note says where it stopped and the exact next step, so the next session can continue without guessing.
+
+## 9. Production deploys and waiting
+- A merge that deploys production is still a merge. An agent makes it only where `rules/autonomy.md` lets it merge in that repository, after an independent review says ready and CI is green on that exact commit, and only for a site listed under "Production deploys" in `rules/autonomy.md`. Every other site stays deploy-by-hand: a person merges or runs the deploy.
+- Never block the conversation waiting for CI, a review or a deploy. Wait in the background, or check on the next turn or at the next scheduled check, and carry on with other work meanwhile.
+- Only steps the platform does not let an agent take (creating tags, changing repository settings, setting secrets) go to the owner, as one exact command each, one at a time, in a queue item. Work the agent's autonomy level allows, it does itself instead of handing it over.
+
+## 10. Every effort runs from HQ
+When a new effort starts (a project, a product, a repository or a dedicated agent chat), register it in HQ in the same turn, without being asked:
+
+- a file in `projects/` (copy `projects/_template.md`) and a row in `ROADMAP.md`;
+- an entry in `repos.yml` for each new repository, then `node tools/status.mjs` to rebuild `REPOS.md` and `STATUS.md`;
+- a record in `decisions/` for any choice made in starting it;
+- a line in the next handoff note, and a `progress/` entry when something in it finishes.
+
+At autonomy level 0 the registration is a pull request like any other change. The morning brief covers every registered effort.

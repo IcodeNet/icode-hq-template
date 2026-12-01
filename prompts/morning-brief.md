@@ -21,8 +21,11 @@ Write my HQ morning brief.
    the source; do not trust a note on its own. Then run node tools/status-page.mjs so
    data/status.html matches (the file is git-ignored and is the only thing this run
    writes), and mention the command to open it. If a status chat is set up, refresh it.
-3. Stand-up, one short block per project: done since yesterday, in progress today,
-   blocked. Every line links to its pull request, commit or file. Facts only.
+3. Stand-up, one short block per effort registered in HQ (each project in projects/ and
+   each repository in repos.yml), quiet ones included as one line: done since
+   yesterday, in progress today, blocked. Every line links to its pull request, commit
+   or file. Facts only. If pull requests, branches or notes show an effort that is not
+   registered in HQ, add one line "Not in HQ: <name>" so the next session registers it.
 4. My tasks today, deadlines first, each with why it matters today and the single next
    step:
    - Only you: decisions, approvals, accounts, payments, anything only I can do.
