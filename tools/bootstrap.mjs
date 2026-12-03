@@ -20,7 +20,7 @@ import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline/promises';
-import { repoSlug } from './doctor.mjs';
+import { repoSlug, parseSetup } from './doctor.mjs';
 
 export const LABELS = [
   { name: 'check-in', color: '1f6feb', description: 'Daily HQ check-in' },
@@ -48,20 +48,38 @@ function sh(cmd, args, cwd) {
 
 export function readSetup(root) {
   const p = join(root, '.hq', 'setup.yml');
-  const out = {};
-  if (!existsSync(p)) return out;
-  for (const line of readFileSync(p, 'utf8').split('\n')) {
-    const m = line.match(/^([\w-]+):\s*(.*?)\s*$/);
-    if (m) out[m[1]] = m[2].replace(/^["']|["']$/g, '');
-  }
-  return out;
+  return existsSync(p) ? parseSetup(readFileSync(p, 'utf8')) : {};
 }
 
+const formatValue = (v) => (/^\d/.test(String(v)) ? `"${String(v).replace(/"/g, '')}"` : String(v));
+
+// The trailing " # comment" on a "key: value" line, read the same way as parseSetup.
+function trailingComment(rest) {
+  const q = rest.match(/^(["']).*?\1(\s+#.*)?$/);
+  if (q) return q[2] || '';
+  const c = rest.match(/(^|\s+)#.*$/);
+  return c ? c[0] : '';
+}
+
+// Writes the values into .hq/setup.yml. Lines whose value is unchanged, whole-line
+// comments, blank lines and keys not in values are kept as they are. A changed value
+// keeps its line's trailing comment. New keys go at the end.
 export function writeSetup(root, values) {
-  const lines = ['# Written by tools/bootstrap.mjs. Safe to edit by hand.'];
-  for (const [k, v] of Object.entries(values)) lines.push(`${k}: ${/^\d/.test(String(v)) ? `"${String(v).replace(/"/g, '')}"` : v}`);
+  const p = join(root, '.hq', 'setup.yml');
+  const text = existsSync(p) ? readFileSync(p, 'utf8') : '# Written by tools/bootstrap.mjs. Safe to edit by hand.\n';
+  const lines = text.replace(/\n$/, '').split('\n');
+  const seen = new Set();
+  const out = lines.map((line) => {
+    const m = line.match(/^([\w-]+):\s*(.*?)\s*$/);
+    if (!m || !(m[1] in values) || seen.has(m[1])) return line;
+    seen.add(m[1]);
+    if (parseSetup(line)[m[1]] === String(values[m[1]])) return line;
+    const comment = trailingComment(m[2]);
+    return `${m[1]}: ${formatValue(values[m[1]])}${comment ? (/^\s/.test(comment) ? comment : ` ${comment}`) : ''}`;
+  });
+  for (const [k, v] of Object.entries(values)) if (!seen.has(k)) out.push(`${k}: ${formatValue(v)}`);
   mkdirSync(join(root, '.hq'), { recursive: true });
-  writeFileSync(join(root, '.hq', 'setup.yml'), lines.join('\n') + '\n');
+  writeFileSync(p, out.join('\n') + '\n');
 }
 
 export async function bootstrap(root, opts = {}) {

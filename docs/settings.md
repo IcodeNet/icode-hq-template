@@ -1,6 +1,6 @@
 # Settings
 
-HQ keeps its settings in `.hq/setup.yml`, one `key: value` per line. `tools/bootstrap.mjs` writes the setup choices and keeps every other line, and you can edit the file by hand. `.hq/` is a protected path, so a change to it is a pull request the owner merges. Prompts read the file from the remote default branch, never from a working copy.
+HQ keeps its settings in `.hq/setup.yml`, one `key: value` per line. `tools/bootstrap.mjs` writes the setup choices and keeps every other line, comments included, and you can edit the file by hand. `.hq/` is a protected path, so a change to it is a pull request the owner merges. Prompts read the file from the remote default branch, never from a working copy.
 
 A trailing ` # comment` after a value is not part of the value. A missing key means its default. `node tools/doctor.mjs` warns about a value it cannot use, and the prompts fall back to the default for it.
 

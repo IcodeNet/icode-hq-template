@@ -8,6 +8,19 @@ HQ uses semantic versions, and each release is tagged `v<version>` (such as `v0.
 
 Until 1.0, minor versions may also carry migration notes; read them before upgrading.
 
+## 0.2.7 (2026-12-03)
+
+- `tools/bootstrap.mjs`: reads `.hq/setup.yml` with doctor's `parseSetup`, so a trailing ` # comment` is not part of a value. When it rewrites the file it keeps whole-line comments, blank lines, unchanged lines as they were and the trailing comment on a changed line. Before, a re-run turned `keepalive_minutes: 15  # quarter hour` into `keepalive_minutes: "15  # quarter hour"`, which doctor reports as unusable, and dropped whole-line comments. New test. `docs/settings.md` says comments are kept.
+- `prompts/watchdog.md` step 8: the watchdog comment lists branch names, so its body is written to a file and posted with `gh api ... -F body=@<file>` (or `--input`), never inline, as step 4 requires.
+- `rules/scheduling.md`: the continuous-check summary lists "Keeps the chain alive" before the check marks itself finished, as `prompts/continuous-check.md` does since 0.2.6.
+
+### Migration to 0.2.7
+
+1. Paste `prompts/upgrade.md` with version `0.2.7`. It brings the kernel files (`tools/`, `prompts/`, `docs/settings.md`, `CHANGELOG.md`).
+2. `rules/scheduling.md` is a company file, so the upgrade does not change it. In a pull request you merge, under "What each check does", remove "and marks itself finished on the issue" from item 6, and add after item 7: "8. Marks itself finished on the issue, last, after the missing checks exist (or the chain has ended), and only if it marked its start." The prompt already works this way; this only brings the summary in line.
+3. If you run the watchdog as a scheduled task that holds a copy of the prompt text rather than pointing at the file, replace that text with the new prompt.
+4. If you upgrade from before 0.2.6, follow the earlier migration steps first.
+
 ## 0.2.6 (2026-12-03)
 
 - `prompts/continuous-check.md`: the check comments "check finished" last, after step 9 has created the missing checks (or the chain has ended), not in step 8. A keep-alive can no longer see a finished check while that check is still creating checks, so the two cannot together go past the two-check cap.
