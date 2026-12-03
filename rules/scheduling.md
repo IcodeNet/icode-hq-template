@@ -70,9 +70,9 @@ A weekday scheduled task that runs `prompts/morning-brief.md`: a short stand-up 
 
 ### Watchdog (opt-in)
 
-An hourly scheduled task that runs `prompts/watchdog.md` and looks for open work that nobody is checking on: open pull requests, unmerged recent branches and workflow runs waiting for approval (such as a deploy), in this repository and each one in `repos.yml`. It compares them with the future scheduled checks, the open queue items and, while continuous mode is off, the latest handoff note. It tells the owner about every item none of them names.
+An hourly scheduled task that runs `prompts/watchdog.md` and looks for open work that nobody is checking on: open pull requests, unmerged recent branches and workflow runs waiting for approval (such as a deploy), in this repository and each one in `repos.yml`. It compares them with the future scheduled checks (the keep-alive included), the open queue items and, while continuous mode is off, the latest handoff note. It tells the owner about every item none of them names.
 
-- It reads and reports only. It never fixes, merges, pushes, starts agents or changes a schedule; the session that owns the work schedules the missing check.
+- It reads and reports. Its only write is the watchdog issue and its label in the HQ repository itself. It never fixes, merges, pushes, starts agents or changes a schedule; the session that owns the work schedules the missing check.
 - It tells the owner through `notify` in `.hq/setup.yml`: `issue` (the default) comments on an open issue labelled `watchdog`, and GitHub sends the notification; `product` uses the agent product's own notification, such as a push notification; `both` does both. It repeats an unchanged list at most once a day.
 - `watchdog_days` (default 14) sets how recent an unmerged branch must be to count.
 - Run it in the cloud where your agent product offers that, so it keeps watching when a computer sleeps. Hourly is up to 24 short runs a day; set a usage cap first.
