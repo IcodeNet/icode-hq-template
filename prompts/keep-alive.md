@@ -24,11 +24,13 @@ Run an HQ keep-alive in this repository.
    branches, open pull requests, running agents or background commands, and deploys
    waiting to go out (rules/core.md section 11). Use the latest handoff note and the
    open pull requests; verify from the source.
-4. If nothing is open, schedule nothing, say so in one line, and stop.
+4. If nothing is open, or every open item waits only for me and has an open item in
+   queue/, schedule nothing, say so in one line (listing those queue items), and stop.
 5. Find the open issue labelled "continuous". If, among the marker comments posted by
    the account this check runs as, the latest says "check started" or "check still
    running" less than 40 minutes ago with no "check finished" after it, an hourly check
-   is working: go to step 7.
+   is working: it keeps the slots busy and the chain alive itself. Schedule nothing,
+   report that in one line, and stop.
 6. Keep the slots busy, within the agent cap in rules/core.md (or the lower one in
    rules/company.md):
    - give an idle slot the next unblocked item that does not touch the files of the
@@ -40,7 +42,7 @@ Run an HQ keep-alive in this repository.
    If agents stopped on a usage limit, leave them to the wake-up described in
    prompts/continuous-check.md step 6.
 7. Make sure the next hourly check and its backup exist (prompts/continuous-check.md
-   step 9); create only the missing ones. Then schedule the next keep-alive in
+   step 9); create only the missing ones, so there are never more than two. Then schedule the next keep-alive in
    keepalive_minutes, unless one is already scheduled. Its message names the open
    items by pull request, branch or agent.
 8. Report in at most three lines: what is open, what each slot is doing, and what is

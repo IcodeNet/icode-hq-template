@@ -53,10 +53,10 @@ A short check that runs between the hourly checks and confirms that work is actu
 Each keep-alive:
 
 1. reads `PAUSE` and the mode from the remote default branch, like the hourly check;
-2. does nothing else if an hourly check is running (its marker on the `continuous` issue is less than 40 minutes old);
+2. does nothing, and schedules nothing, if an hourly check is running (its marker on the `continuous` issue is less than 40 minutes old), because that check keeps the slots and the chain itself;
 3. checks that every agent slot is busy, up to the cap in `rules/core.md`: it gives an idle slot the next unblocked item, restarts or replaces a stopped agent, and asks a silent one for its status;
 4. makes sure the next hourly check and its backup exist, creating only the missing ones;
-5. schedules the next keep-alive (never more than one future keep-alive), or none when nothing is open.
+5. schedules the next keep-alive (never more than one future keep-alive), or none when nothing is open or every open item waits only for the owner and has a queue item.
 
 The keep-alive is small, but it runs often: every 15 minutes is up to 96 runs a day. Turn it on only with a usage cap in place. In agent products where a scheduled run comes back to the same session, the keep-alive can see and resume that session's agents; where each run starts fresh, it works from the handoff note and the open pull requests instead.
 
