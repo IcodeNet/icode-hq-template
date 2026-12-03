@@ -34,15 +34,35 @@ It is off until the owner says yes. Every check spends usage, including checks t
 4. Reads the state (status, open queue, latest handoff, open pull requests and CI), verifying from the source.
 5. Works on the next unblocked items within the caps in `rules/core.md`: at most two agents, reviews by a separate session, fixes, and merges only where `rules/autonomy.md` allows, never a protected file. At level 0 it leaves ready pull requests for the owner and says so in the queue.
 6. Records progress, queue changes and a handoff note with the exact next step, and marks itself finished on the issue.
-7. **Keeps the chain alive:** the repository never has more than two future checks: the next one (usually in an hour) and a backup 30 minutes after that. A check creates only the missing ones, and none if two exist, so a missed or failed check never breaks the chain and checks never pile up.
+7. **Keeps the chain alive:** the repository never has more than two future checks: the next one (in `check_minutes`, an hour by default) and a backup `backup_minutes` after that (30 minutes by default). A check creates only the missing ones, and none if two exist, so a missed or failed check never breaks the chain and checks never pile up. Each check's message names the open items (pull requests, branches, agents), so a fresh session can pick them up.
 
-**When work stops on a usage limit:** the check records the reset time and which agents stopped, schedules a one-off wake-up two minutes after the reset unless one already exists, and on waking resumes each stopped agent where it stopped, at most two and never a duplicate. If the limit still applies, it tries again 15 minutes later. It does not ask the owner.
+The intervals are settings in `.hq/setup.yml`; `docs/settings.md` lists them with their defaults.
 
-**When the chain ends:** when nothing is unblocked and nothing is in flight, the check tells the owner what is waiting for them (through the queue, and the check-in issue if it is on) and schedules nothing further. The owner restarts it by saying so, or by the next morning brief.
+**When work stops on a usage limit:** the check records the exact reset time and which agents stopped, with what each was doing, in its handoff note. It schedules a one-off wake-up two minutes after the reset unless one already exists; the wake-up's message names the agents to resume and what each was doing. On waking it resumes each stopped agent where it stopped, within the agent cap and never as a duplicate. If the limit still applies, it tries again 15 minutes later. It does not ask the owner. The hourly chain keeps going during the pause: a check that fires before the reset only confirms that the wake-up is scheduled.
+
+**When the chain ends:** the chain ends only when nothing is open, or when every open item waits only for the owner and has a queue item (`rules/core.md` section 11). Then the check tells the owner what is waiting for them (through the queue, and the check-in issue if it is on) and schedules nothing further. The owner restarts it by saying so, or by the next morning brief.
+
+### Open work always has a check
+
+While continuous mode is on, work that a session starts is never left without a scheduled check (`rules/core.md` section 11). The first action on new work is the schedule; no turn ends with open work and fewer than two future checks, unless every open item waits only for the owner and has a queue item ("When the chain ends"); a question from the owner never closes open work. This is what stops a fix from sitting half-done because the conversation moved on.
+
+### Keep-alive (opt-in, with continuous mode)
+
+A short check that runs between the hourly checks and confirms that work is actually happening. It runs `prompts/keep-alive.md` every `keepalive_minutes` (set it in `.hq/setup.yml`; 15 is a good value, and it is off until set). It runs only while continuous mode is on, `PAUSE` does not exist and work is open.
+
+Each keep-alive:
+
+1. reads `PAUSE` and the mode from the remote default branch, like the hourly check;
+2. does nothing, and schedules nothing, if an hourly check is running (its marker on the `continuous` issue is less than 40 minutes old), because that check keeps the slots and the chain itself;
+3. checks that every agent slot is busy, up to the cap in `rules/core.md`: it gives an idle slot the next unblocked item, restarts or replaces a stopped agent, and asks a silent one for its status;
+4. makes sure the next hourly check and its backup exist, creating only the missing ones;
+5. schedules the next keep-alive (never more than one future keep-alive), or none when nothing is open or every open item waits only for the owner and has a queue item.
+
+The keep-alive is small, but it runs often: every 15 minutes is up to 96 runs a day. Turn it on only with a usage cap in place. In agent products where a scheduled run comes back to the same session, the keep-alive can see and resume that session's agents; where each run starts fresh, it works from the handoff note and the open pull requests instead.
 
 **Keep the scheduler able to run:** if scheduled tasks run on a computer (rather than in the cloud), that computer must stay awake while work runs. On macOS, `caffeinate -i` in a terminal keeps it awake until you stop it.
 
-**Record it:** add each recurring check, and the morning brief, under "Schedules in use" below and as a `schedule:` line in `.hq/setup.yml`, by pull request.
+**Record it:** add each recurring check, the keep-alive and the morning brief, under "Schedules in use" below and as a `schedule:` line in `.hq/setup.yml`, by pull request.
 
 ### Morning brief
 

@@ -55,7 +55,7 @@ To send a process improvement back, paste `prompts/suggest-upstream.md` in your 
 | `SECURITY.md` | The safety defaults and what to do if something goes wrong |
 | `START-HERE.md` | The starter prompt and its variants |
 | `SETUP.md` | Full setup, day 2 checklist, troubleshooting and how to undo |
-| `prompts/` | Start of day, end of session, morning brief, continuous check, independent review, critical review, upgrade and suggest upstream |
+| `prompts/` | Start of day, end of session, morning brief, continuous check, keep-alive, independent review, critical review, upgrade and suggest upstream |
 | `rules/scheduling.md` | The scheduling tiers and the schedules in use |
 | `PAUSE.example` | Rename to `PAUSE` to stop all agent work |
 | `projects/`, `plans/`, `queue/`, `decisions/` | Your projects, plans, questions for you, and decision records, one file each |
@@ -67,6 +67,7 @@ To send a process improvement back, paste `prompts/suggest-upstream.md` in your 
 | `STATUS.md`, `REPOS.md`, `data/status.json` | Generated views of projects, decisions waiting, work in flight and repositories |
 | `tools/status-page.mjs`, `docs/status-page.md` | An optional one-page dashboard, kept on your machine; read the guide before sharing it |
 | `docs/suggesting-improvements.md`, `.github/ISSUE_TEMPLATE/` | How to send a generic process improvement back to the template, and how maintainers handle it |
+| `docs/settings.md` | The settings in `.hq/setup.yml`, such as check intervals, with their defaults |
 | `examples/acme-widgets/` | A filled-in invented company, so you can see the end state |
 | `modules/`, `.hq/modules.yml` | Optional parts for one kind of work, such as software delivery, and which ones are on |
 
