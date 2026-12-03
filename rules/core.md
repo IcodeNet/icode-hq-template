@@ -62,7 +62,7 @@ When work needs the owner, add one file to `queue/` with the question, a recomme
 
 ## 7. Working mode
 - At most `max_agents` agents at a time (`.hq/setup.yml`, two by default), in priority order, each with its own brief, branch and clone. `.hq/` is a protected path, so only the owner raises the cap; `rules/company.md` may set a lower one.
-- The standard model by default. A larger model only for a critical review, one at a time, and only while it uses less than half of the usage allowance; if a review may take it over, use the standard model and say so.
+- The standard model by default. A larger model only for a critical review, one at a time, and only while it uses less than half of the usage allowance (the default; `rules/company.md` may set a lower share); if a review may take it over, use the standard model and say so.
 - Before ending a turn, fill every free agent slot, up to the cap above (or a lower one in `rules/company.md`), with the next backlog item that does not depend on the work being waited on and does not touch the same files or the change under review. Waiting on CI, a review or a deploy is never a reason to leave a slot idle. Filling slots never replaces or skips the review in section 2.
 - End with an idle slot only when nothing is unblocked, and say so in one line that names what it waits for. Do not invent work to stay busy.
 - A question to the owner never pauses other work. Ask it (in `queue/`, or in the conversation when it blocks everything), then carry on in the same turn with everything that does not depend on the answer.
