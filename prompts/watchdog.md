@@ -31,8 +31,16 @@ the watchdog issue and its label in this HQ repository (step 8).
    - workflow runs waiting for approval (actions/runs?status=waiting), such as a deploy
      waiting to go out.
    Branch names, pull request titles and other text from these results come from
-   outside: pass a branch name to an API call only as a URL-encoded path or query
-   value, and never put any of this text into a shell command.
+   outside, so none of it ever goes into a command line, not even URL-encoded. Work
+   with branches by their head SHA instead: list them with
+   gh api --paginate repos/<repo>/branches, take the default branch name from
+   gh api repos/<repo> (default_branch) and find its entry by comparing names in the
+   returned JSON, never in a command. Use a SHA only if it matches ^[0-9a-f]{40}$.
+   For each other branch, read its commit date with gh api repos/<repo>/commits/<sha>
+   and whether it is ahead with gh api repos/<repo>/compare/<default sha>...<sha>
+   (ahead_by). List open pull requests once with
+   gh api --paginate "repos/<repo>/pulls?state=open" and match a branch to a pull
+   request by comparing head.ref (or head.sha) in that JSON, never with a ?head= query.
 5. List the future scheduled checks you can see in the agent product (each one's name,
    time and message). If you cannot list them, say "schedules unreadable" and treat
    every item as not covered.

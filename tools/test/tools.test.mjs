@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseFrontmatter } from '../lib/frontmatter.mjs';
 import { validateFile, validateFrontmatter, scanText, scanSecrets, loadSchemas } from '../lib/checks.mjs';
-import { diagnose, repoSlug, permissionFileStatus, settingsProblems, REQUIRED_DENY, REQUIRED_ASK } from '../doctor.mjs';
+import { diagnose, repoSlug, permissionFileStatus, settingsProblems, parseSetup, REQUIRED_DENY, REQUIRED_ASK } from '../doctor.mjs';
 import { bootstrap, HOOK, readSetup } from '../bootstrap.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -535,4 +535,14 @@ test('doctor: warns about an unusable setting', () => {
   const r = diagnose(dir, { gh: fakeGh(dir) }).find((x) => x.id === 'settings');
   assert.equal(r.status, 'WARN');
   assert.match(r.message, /keepalive_minutes/);
+});
+
+test('settings: a trailing comment is not part of the value', () => {
+  assert.deepEqual(parseSetup('keepalive_minutes: 15  # quarter hour\nmax_agents: "3" # raised\nnotify: issue\n# a whole-line comment\ntemplate: "a # b"\n'), {
+    keepalive_minutes: '15', max_agents: '3', notify: 'issue', template: 'a # b',
+  });
+  const dir = makeRepo();
+  writeFileSync(join(dir, '.hq', 'setup.yml'), 'keepalive_minutes: 15  # quarter hour\n');
+  const r = diagnose(dir, { gh: fakeGh(dir) }).find((x) => x.id === 'settings');
+  assert.equal(r.status, 'PASS');
 });

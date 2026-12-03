@@ -26,15 +26,26 @@ function run(cmd, args, cwd) {
   }
 }
 
+// Parses the simple "key: value" lines of .hq/setup.yml. A trailing " # comment" is
+// dropped, unless the "#" is inside a quoted value.
+export function parseSetup(text) {
+  const out = {};
+  for (const line of text.split('\n')) {
+    const m = line.match(/^([\w-]+):\s*(.*?)\s*$/);
+    if (!m) continue;
+    let v = m[2];
+    const q = v.match(/^(["'])(.*?)\1(\s+#.*)?$/);
+    if (q) v = q[2];
+    else v = v.replace(/(^|\s+)#.*$/, '').replace(/^["']|["']$/g, '');
+    out[m[1]] = v;
+  }
+  return out;
+}
+
 function readSetup(root) {
   const p = join(root, '.hq', 'setup.yml');
   if (!existsSync(p)) return {};
-  const out = {};
-  for (const line of readFileSync(p, 'utf8').split('\n')) {
-    const m = line.match(/^([\w-]+):\s*(.*?)\s*$/);
-    if (m) out[m[1]] = m[2].replace(/^["']|["']$/g, '');
-  }
-  return out;
+  return parseSetup(readFileSync(p, 'utf8'));
 }
 
 // Settings in .hq/setup.yml that prompts read (docs/settings.md). Returns one message

@@ -28,11 +28,13 @@ Run an HQ keep-alive in this repository.
    open pull requests; verify from the source.
 4. If nothing is open, or every open item waits only for me and has an open item in
    queue/, schedule nothing, say so in one line (listing those queue items), and stop.
-5. Find the open issue labelled "continuous". If, among the marker comments posted by
-   the account this check runs as, the latest says "check started" or "check still
-   running" less than 40 minutes ago with no "check finished" after it, an hourly check
-   is working: it keeps the slots busy and the chain alive itself. Schedule nothing,
-   report that in one line, and stop.
+5. Find the open issue labelled "continuous". Among the marker comments posted by the
+   account this check runs as, an hourly check counts as still running if the latest
+   says "check started" or "check still running" less than 40 minutes ago with no
+   "check finished" after it, or if the latest says "check finished" less than 5
+   minutes ago (it may still be creating its checks). While one is running, it keeps the
+   slots busy and the chain alive itself: schedule nothing, report that in one line,
+   and stop.
 6. Keep the slots busy, never more than max_agents (from step 1) agents at a time:
    - give an idle slot the next unblocked item that does not touch the files of the
      work in flight or the change under review;
