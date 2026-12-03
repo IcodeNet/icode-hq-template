@@ -65,7 +65,7 @@ When work needs the owner, add one file to `queue/` with the question, a recomme
 - Before ending a turn, fill every free agent slot, up to the cap above (or a lower one in `rules/company.md`), with the next backlog item that does not depend on the work being waited on and does not touch the same files or the change under review. Waiting on CI, a review or a deploy is never a reason to leave a slot idle. Filling slots never replaces or skips the review in section 2.
 - End with an idle slot only when nothing is unblocked, and say so in one line that names what it waits for. Do not invent work to stay busy.
 - A question to the owner never pauses other work. Ask it (in `queue/`, or in the conversation when it blocks everything), then carry on in the same turn with everything that does not depend on the answer.
-- When an agent stops (it finishes, fails or is stopped), give its slot the next item, or restart or replace the agent, in the same turn, unless the owner said to drop that work.
+- When an agent stops (it finishes, fails or is stopped), give its slot the next unblocked item, or restart or replace the agent if its work still needs one, in the same turn, unless the owner said to drop that work. If nothing is unblocked, the slot stays idle as the point above says.
 - No scheduled or unattended run is set up until the owner says yes.
 
 ## 8. Sessions
