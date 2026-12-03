@@ -62,11 +62,21 @@ The keep-alive is small, but it runs often: every 15 minutes is up to 96 runs a 
 
 **Keep the scheduler able to run:** if scheduled tasks run on a computer (rather than in the cloud), that computer must stay awake while work runs. On macOS, `caffeinate -i` in a terminal keeps it awake until you stop it.
 
-**Record it:** add each recurring check, the keep-alive and the morning brief, under "Schedules in use" below and as a `schedule:` line in `.hq/setup.yml`, by pull request.
+**Record it:** add each recurring check, the keep-alive, the watchdog and the morning brief, under "Schedules in use" below and as a `schedule:` line in `.hq/setup.yml`, by pull request.
 
 ### Morning brief
 
 A weekday scheduled task that runs `prompts/morning-brief.md`: a short stand-up across the work (done since yesterday, in progress, blocked, each with its link) and the owner's tasks for today, split into **Only you** (decisions, approvals, accounts, payments) and **Together** (questions where the owner needs to clarify something), deadlines first. It reads and reports, and refreshes the git-ignored `data/status.html`; it changes nothing else. Its one other action: when continuous mode is on, `PAUSE` does not exist, there is unblocked work and no check is scheduled, it schedules the next check.
+
+### Watchdog (opt-in)
+
+An hourly scheduled task that runs `prompts/watchdog.md` and looks for open work that nobody is checking on: open pull requests, unmerged recent branches and workflow runs waiting for approval (such as a deploy), in this repository and each one in `repos.yml`. It compares them with the future scheduled checks, the open queue items and, while continuous mode is off, the latest handoff note. It tells the owner about every item none of them names.
+
+- It reads and reports only. It never fixes, merges, pushes, starts agents or changes a schedule; the session that owns the work schedules the missing check.
+- It tells the owner through `notify` in `.hq/setup.yml`: `issue` (the default) comments on an open issue labelled `watchdog`, and GitHub sends the notification; `product` uses the agent product's own notification, such as a push notification; `both` does both. It repeats an unchanged list at most once a day.
+- `watchdog_days` (default 14) sets how recent an unmerged branch must be to count.
+- Run it in the cloud where your agent product offers that, so it keeps watching when a computer sleeps. Hourly is up to 24 short runs a day; set a usage cap first.
+- It needs to see the agent product's scheduled tasks. Where it cannot list them, it says "schedules unreadable" and reports every open item.
 
 ## Tier 2: a headless agent from a GitHub Action
 
@@ -100,4 +110,5 @@ None.
 
 <!-- Example:
 - Weekday start of day: agent product scheduled task "HQ start of day", 08:40 Europe/London, set up 2026-01-20 (decision 0003)
+- Watchdog: agent product scheduled task "HQ watchdog", hourly at :44 UTC, in the cloud, set up 2026-01-22 (decision 0004)
 -->

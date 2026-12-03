@@ -55,7 +55,7 @@ To send a process improvement back, paste `prompts/suggest-upstream.md` in your 
 | `SECURITY.md` | The safety defaults and what to do if something goes wrong |
 | `START-HERE.md` | The starter prompt and its variants |
 | `SETUP.md` | Full setup, day 2 checklist, troubleshooting and how to undo |
-| `prompts/` | Start of day, end of session, morning brief, continuous check, keep-alive, independent review, critical review, upgrade and suggest upstream |
+| `prompts/` | Start of day, end of session, morning brief, continuous check, keep-alive, watchdog, independent review, critical review, upgrade and suggest upstream |
 | `rules/scheduling.md` | The scheduling tiers and the schedules in use |
 | `PAUSE.example` | Rename to `PAUSE` to stop all agent work |
 | `projects/`, `plans/`, `queue/`, `decisions/` | Your projects, plans, questions for you, and decision records, one file each |
