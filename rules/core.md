@@ -58,10 +58,11 @@ When work needs the owner, add one file to `queue/` with the question, a recomme
 - One focused change per PR, with what changed, the evidence and what is untested.
 - No force pushes, no history rewrites, no deleted branches. Failed or abandoned work stays on its branch with a note explaining why.
 - Anything shared outside the company is written fresh. It is never made by copying a private repository and deleting files, because git history keeps them.
+- Anything shared outside the company is written in the present tense: it describes what exists now and why. History (what something replaced, what it was called before, which fix changed it) stays in git, pull requests and HQ's own records.
 
 ## 7. Working mode
-- At most two agents at a time, in priority order, each with its own brief, branch and clone.
-- The standard model by default. A larger model only for a critical review, one at a time.
+- At most `max_agents` agents at a time (`.hq/setup.yml`, two by default), in priority order, each with its own brief, branch and clone. `.hq/` is a protected path, so only the owner raises the cap; `rules/company.md` may set a lower one.
+- The standard model by default. A larger model only for a critical review, one at a time, and only while it uses less than half of the usage allowance; if a review may take it over, use the standard model and say so.
 - Before ending a turn, fill every free agent slot, up to the cap above (or a lower one in `rules/company.md`), with the next backlog item that does not depend on the work being waited on and does not touch the same files or the change under review. Waiting on CI, a review or a deploy is never a reason to leave a slot idle. Filling slots never replaces or skips the review in section 2.
 - End with an idle slot only when nothing is unblocked, and say so in one line that names what it waits for. Do not invent work to stay busy.
 - A question to the owner never pauses other work. Ask it (in `queue/`, or in the conversation when it blocks everything), then carry on in the same turn with everything that does not depend on the answer.
@@ -87,6 +88,13 @@ When a new effort starts (a project, a product, a repository or a dedicated agen
 - a line in the next handoff note, and a `progress/` entry when something in it finishes.
 
 At autonomy level 0 the registration is a pull request like any other change. The morning brief covers every registered effort.
+
+### Independent work gets its own session
+- When the owner asks a session for work that is independent of that session's own area (even if it concerns the same product), the session says so before starting and suggests a dedicated session for it.
+- In the same turn it registers the work as a new effort (above) and writes a **kickoff** handoff note: what the new session owns, what it must not touch, its first steps, known blockers and what it needs from the owner. The note ends with a one-line opening message the owner pastes into the new session, such as "Read AGENTS.md and handoffs/<file>, then start."
+- Each repository or area has exactly one owning session at a time, recorded in HQ. The handing-over session stops touching it.
+- Sessions coordinate only through HQ files, never by directing each other. Work that belongs to another session's area is written down in HQ for that session.
+- If the owner prefers to keep the work in the current session, it stays there and is still registered in HQ. Small requests inside the session's own area stay where they are.
 
 ## 11. Open work always has a check
 Work is **open** from the moment it starts until it is merged, recorded or dropped: an uncommitted change or unpushed branch, an open pull request, a running agent or background command, or a deploy waiting to go out.

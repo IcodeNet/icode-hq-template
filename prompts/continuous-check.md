@@ -57,7 +57,7 @@ Run an HQ continuous check in this repository.
    on the continuous issue, so the next check today skips it; after a failed lookup
    write no marker, so the next check tries again.
 6. If agents stopped on a usage limit and the reset time has passed, resume each one
-   where it stopped, never more than two agents and never a duplicate. If the limit
+   where it stopped, never more than max_agents agents and never a duplicate. If the limit
    still applies: write the exact reset time and the stopped agents, with what each was
    doing, in the handoff note; if no wake-up is already scheduled, schedule one for two
    minutes after the reset (or 15 minutes from now if the reset time is unknown), whose
@@ -65,8 +65,9 @@ Run an HQ continuous check in this repository.
    in step 9 exist; comment "check finished <UTC time>", and stop. The wake-up runs this
    same prompt. It is the only schedule allowed beyond the two future checks in step 9
    and the keep-alive.
-7. Work on the next unblocked items, within the caps in rules/core.md: at most two
-   agents, small pull requests, each reviewed by a separate session; fix findings; merge
+7. Work on the next unblocked items, within the caps in rules/core.md: at most
+   max_agents agents (from .hq/setup.yml, default 2, or the lower cap in
+   rules/company.md), small pull requests, each reviewed by a separate session; fix findings; merge
    only where the autonomy level from step 1 allows, and never a protected file. At
    level 0, leave ready pull requests for me and add a queue item listing them.
    Never wait in the foreground for CI, a review or a deploy: fill every free agent

@@ -25,6 +25,13 @@ Until 1.0, minor versions may also carry migration notes; read them before upgra
 - Settings: `notify` (`issue` by default, or `product` or `both`) and `watchdog_days` (14). Doctor checks both. Bootstrap creates a `watchdog` label.
 - `rules/scheduling.md` gains a "Watchdog (opt-in)" section and an example line under "Schedules in use".
 
+### Working rules
+
+- `max_agents` in `.hq/setup.yml` (default 2) sets the agent cap that `AGENTS.md`, `rules/core.md` section 7 and the prompts use. `.hq/` is protected, so only the owner raises it; `rules/company.md` may still set a lower cap. Doctor checks it.
+- `rules/core.md` section 7: a larger model for a critical review only while it uses less than half of the usage allowance.
+- `rules/core.md` section 6: anything shared outside the company is written in the present tense; history stays in git, pull requests and HQ's records.
+- `rules/core.md` section 10, "Independent work gets its own session": a session suggests a dedicated session for independent work, registers it, and writes a kickoff handoff ending with a one-line opening message; each area has one owning session; sessions coordinate only through HQ files. `handoffs/_template.md` shows the kickoff sections.
+
 ### Migration to 0.2.5
 
 1. Paste `prompts/upgrade.md` with version `0.2.5`. It brings the kernel files, including `prompts/keep-alive.md` and `docs/settings.md`.

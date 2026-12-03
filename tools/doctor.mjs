@@ -51,6 +51,10 @@ export function settingsProblems(setup) {
     const k = whole(setup.keepalive_minutes);
     if (k === null || k < 10) problems.push('keepalive_minutes must be off or a whole number of at least 10');
   }
+  if (setup.max_agents !== undefined) {
+    const m = whole(setup.max_agents);
+    if (m === null || m < 1 || m > 10) problems.push('max_agents must be a whole number from 1 to 10');
+  }
   if (setup.notify !== undefined && !['issue', 'product', 'both'].includes(setup.notify)) problems.push('notify must be issue, product or both');
   if (setup.watchdog_days !== undefined) {
     const d = whole(setup.watchdog_days);
