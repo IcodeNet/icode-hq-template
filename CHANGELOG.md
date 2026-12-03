@@ -8,6 +8,20 @@ HQ uses semantic versions, and each release is tagged `v<version>` (such as `v0.
 
 Until 1.0, minor versions may also carry migration notes; read them before upgrading.
 
+## 0.2.6 (2026-12-03)
+
+- `prompts/continuous-check.md`: the check comments "check finished" last, after step 9 has created the missing checks (or the chain has ended), not in step 8. A keep-alive can no longer see a finished check while that check is still creating checks, so the two cannot together go past the two-check cap.
+- `prompts/keep-alive.md` step 5: a "check finished" marker less than 5 minutes old also counts as an hourly check still running, so the keep-alive stands down.
+- `prompts/watchdog.md` step 4: branch names and other result text never go into a command line, not even URL-encoded. Branches are handled by their head SHA (checked against `^[0-9a-f]{40}$`), the default branch is found by comparing names in the returned JSON, and open pull requests are listed once and matched by `head.ref` in the JSON, never with a `?head=` query.
+- `rules/core.md` section 7 and `AGENTS.md`: `max_agents` is read only from `.hq/setup.yml` on the remote default branch, never from a working tree or another branch; a value outside 1 to 10, or no value, counts as 2. This matches the prompts and `SECURITY.md`.
+- `tools/doctor.mjs`: a trailing ` # comment` after a value in `.hq/setup.yml` is ignored (unless the `#` is inside a quoted value), so `keepalive_minutes: 15  # quarter hour` is usable. `docs/settings.md` says so. New test.
+
+### Migration to 0.2.6
+
+1. Paste `prompts/upgrade.md` with version `0.2.6`. Every changed file is a kernel file, so the upgrade brings all of it.
+2. If you run continuous checks, keep-alives or the watchdog as scheduled tasks that hold a copy of the prompt text rather than pointing at the file, replace that text with the new prompt.
+3. No company file changes. If you upgrade from before 0.2.5, follow the 0.2.5 migration steps first.
+
 ## 0.2.5 (2026-12-03)
 
 ### Scheduling discipline
