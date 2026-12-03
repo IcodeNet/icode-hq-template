@@ -64,6 +64,8 @@ When work needs the owner, add one file to `queue/` with the question, a recomme
 - The standard model by default. A larger model only for a critical review, one at a time.
 - Before ending a turn, fill every free agent slot, up to the cap above (or a lower one in `rules/company.md`), with the next backlog item that does not depend on the work being waited on and does not touch the same files or the change under review. Waiting on CI, a review or a deploy is never a reason to leave a slot idle. Filling slots never replaces or skips the review in section 2.
 - End with an idle slot only when nothing is unblocked, and say so in one line that names what it waits for. Do not invent work to stay busy.
+- A question to the owner never pauses other work. Ask it (in `queue/`, or in the conversation when it blocks everything), then carry on in the same turn with everything that does not depend on the answer.
+- When an agent stops (it finishes, fails or is stopped), give its slot the next item, or restart or replace the agent, in the same turn, unless the owner said to drop that work.
 - No scheduled or unattended run is set up until the owner says yes.
 
 ## 8. Sessions
@@ -85,3 +87,14 @@ When a new effort starts (a project, a product, a repository or a dedicated agen
 - a line in the next handoff note, and a `progress/` entry when something in it finishes.
 
 At autonomy level 0 the registration is a pull request like any other change. The morning brief covers every registered effort.
+
+## 11. Open work always has a check
+Work is **open** from the moment it starts until it is merged, recorded or dropped: an uncommitted change or unpushed branch, an open pull request, a running agent or background command, or a deploy waiting to go out.
+
+- **While continuous mode is on** (`rules/scheduling.md`):
+  - The first action on new work is the schedule. If no future check exists, create the next check and its backup (and the keep-alive, if it is on) in the same turn, before anything else.
+  - No turn ends with open work and fewer than two future checks. Before every reply, compare the open work with the scheduled checks and create the missing ones first.
+  - Each check's message names the open items (pull requests, branches, agents), so a fresh session can pick them up without this session's memory.
+- **While continuous mode is off,** nothing is scheduled. The last reply of the turn and the handoff note name every open item and its exact next step, so the owner or the next session can pick it up.
+- A new question from the owner never closes open work. Answer it, and carry on with the open work in the same turn or leave a check that will. "I will do X next" counts only if a scheduled check or the handoff's next step names X.
+- The check chain ends only when nothing is open, or when every open item waits only for the owner and has a queue item. The last check says so in one line and lists those queue items.

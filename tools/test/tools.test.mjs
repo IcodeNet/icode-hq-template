@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseFrontmatter } from '../lib/frontmatter.mjs';
 import { validateFile, validateFrontmatter, scanText, scanSecrets, loadSchemas } from '../lib/checks.mjs';
-import { diagnose, repoSlug, permissionFileStatus, REQUIRED_DENY, REQUIRED_ASK } from '../doctor.mjs';
+import { diagnose, repoSlug, permissionFileStatus, settingsProblems, REQUIRED_DENY, REQUIRED_ASK } from '../doctor.mjs';
 import { bootstrap, HOOK, readSetup } from '../bootstrap.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -512,4 +512,22 @@ test('bootstrap: a check-in that is already on still gets HQ_CHECKIN, or an owne
   writeFileSync(join(dir, '.hq', 'setup.yml'), 'surface: claude-code\ncheckin: on\n');
   const { ownerActions } = await bootstrap(dir, { answer: 'no', gh: fakeGh(dir) });
   assert.ok(ownerActions.some((a) => /gh variable set HQ_CHECKIN --body on/.test(a)));
+});
+
+test('settings: defaults and good values pass, unusable values are named', () => {
+  assert.deepEqual(settingsProblems({}), []);
+  assert.deepEqual(settingsProblems({ check_minutes: '90', backup_minutes: '30', keepalive_minutes: '15' }), []);
+  assert.deepEqual(settingsProblems({ keepalive_minutes: 'off' }), []);
+  assert.match(settingsProblems({ check_minutes: '30' })[0], /check_minutes/);
+  assert.match(settingsProblems({ backup_minutes: '55' })[0], /backup_minutes .* 10 to 50/);
+  assert.match(settingsProblems({ keepalive_minutes: '5' })[0], /keepalive_minutes/);
+  assert.match(settingsProblems({ keepalive_minutes: 'often' })[0], /keepalive_minutes/);
+});
+
+test('doctor: warns about an unusable setting', () => {
+  const dir = makeRepo();
+  writeFileSync(join(dir, '.hq', 'setup.yml'), 'keepalive_minutes: 2\n');
+  const r = diagnose(dir, { gh: fakeGh(dir) }).find((x) => x.id === 'settings');
+  assert.equal(r.status, 'WARN');
+  assert.match(r.message, /keepalive_minutes/);
 });

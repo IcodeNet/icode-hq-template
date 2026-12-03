@@ -8,6 +8,23 @@ HQ uses semantic versions, and each release is tagged `v<version>` (such as `v0.
 
 Until 1.0, minor versions may also carry migration notes; read them before upgrading.
 
+## 0.2.5 (2026-12-03)
+
+### Scheduling discipline
+
+- `rules/core.md` section 11, **open work always has a check** (kernel): work is open from the moment it starts (an uncommitted change or unpushed branch, an open pull request, a running agent or background command, or a deploy waiting to go out). While continuous mode is on, the first action on new work is the schedule, no turn ends with open work and fewer than two future checks, and each check's message names the open items. While it is off, the last reply and the handoff name every open item and its next step. A question from the owner never closes open work. The chain ends only when nothing is open, or every open item waits only for the owner and has a queue item.
+- `rules/core.md` section 7: a question to the owner never pauses other work, and an agent that stops gets its slot refilled, restarted or replaced in the same turn.
+- Keep-alive (opt-in): `prompts/keep-alive.md`, a short check between the hourly checks that keeps agent slots busy, restarts or replaces stopped agents and repairs the chain. It runs only while continuous mode is on, `keepalive_minutes` is set and work is open.
+- Usage limits: the check writes the exact reset time and the stopped agents, with what each was doing, in its handoff; the wake-up's message names them; a check before the reset only confirms the wake-up.
+- Settings: `docs/settings.md` lists the keys in `.hq/setup.yml` with their defaults. New: `check_minutes` (60), `backup_minutes` (30) and `keepalive_minutes` (off). `tools/doctor.mjs` warns about a value it cannot use.
+- `AGENTS.md` section 4 and `prompts/continuous-check.md` apply the open-work rule.
+
+### Migration to 0.2.5
+
+1. Paste `prompts/upgrade.md` with version `0.2.5`. It brings the kernel files, including `prompts/keep-alive.md` and `docs/settings.md`.
+2. `rules/scheduling.md` is a company file, so the upgrade does not change it. To take the new text, copy these from the template into it in a pull request you merge: the "Open work always has a check" and "Keep-alive (opt-in, with continuous mode)" sections, and the updated "Keeps the chain alive", "When work stops on a usage limit", "When the chain ends" and "Record it" paragraphs. The kernel rule in `rules/core.md` applies without this step.
+3. Optional: to turn on the keep-alive, add `keepalive_minutes: 15` to `.hq/setup.yml` in a pull request you merge, set up a scheduled task running `prompts/keep-alive.md`, and record it under "Schedules in use".
+
 ## 0.2.4 (2026-12-01)
 
 - Suggest upstream: `prompts/suggest-upstream.md` turns one of your own rules (from `rules/company.md` or a decision record) into a generic proposal, written fresh with no company, people, client, product or private detail and no secrets. The agent shows you the draft and what it removed, and never files anything: it gives you the text and the issue-form link, or one `gh issue create` command for you to run.

@@ -30,7 +30,7 @@ Detail lives in `rules/core.md`. These points are never relaxed:
 1. Add a short entry in `progress/` for each finished item, with its evidence links.
 2. Add or close queue items. Each new item carries a recommended default.
 3. Write a dated handoff note with what is done, what is in flight and the exact next step.
-4. If continuous mode is on (`rules/scheduling.md`), make sure the next check and its backup are scheduled.
+4. Name every open item and its next step. If continuous mode is on (`rules/scheduling.md`), make sure the next check and its backup are scheduled; open work always has a check (`rules/core.md` section 11).
 
 ## 5. Protected files
 `AGENTS.md`, `CLAUDE.md`, `SECURITY.md`, `rules/`, `modules/`, `prompts/`, `.hq/`, `tools/`, `package.json`, `.claude/` and `.github/` are owned by the owner. An agent may propose a change to them by PR. It never merges one, at any autonomy level.

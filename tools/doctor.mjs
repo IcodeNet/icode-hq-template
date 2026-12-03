@@ -37,6 +37,23 @@ function readSetup(root) {
   return out;
 }
 
+// Settings in .hq/setup.yml that prompts read (docs/settings.md). Returns one message
+// per value that cannot be used; the prompts then fall back to the default.
+export function settingsProblems(setup) {
+  const problems = [];
+  const whole = (v) => /^\d+$/.test(String(v)) ? Number(v) : null;
+  const check = setup.check_minutes === undefined ? 60 : whole(setup.check_minutes);
+  if (setup.check_minutes !== undefined && (check === null || check < 60)) problems.push('check_minutes must be a whole number of at least 60');
+  const backup = whole(setup.backup_minutes);
+  const limit = (check === null || check < 60 ? 60 : check) - 10;
+  if (setup.backup_minutes !== undefined && (backup === null || backup < 10 || backup > limit)) problems.push(`backup_minutes must be a whole number from 10 to ${limit}`);
+  if (setup.keepalive_minutes !== undefined && setup.keepalive_minutes !== 'off') {
+    const k = whole(setup.keepalive_minutes);
+    if (k === null || k < 10) problems.push('keepalive_minutes must be off or a whole number of at least 10');
+  }
+  return problems;
+}
+
 export function repoSlug(remoteUrl) {
   const m = String(remoteUrl).match(/github\.com[/:]([^/]+)\/([^/.\s]+?)(\.git)?\/?$/);
   return m ? `${m[1]}/${m[2]}` : null;
@@ -167,6 +184,11 @@ export function diagnose(root, { gh = process.env.HQ_GH_BIN || 'gh', nodeVersion
   }
   else if (setup.schedule) add('callback', 'PASS', `Scheduled check recorded: ${setup.schedule}`);
   else add('callback', 'WARN', 'Manual mode: nothing calls you back', 'Paste prompts/start-of-day.md each morning, or run bootstrap and turn on the check-in issue.');
+
+  // Settings
+  const settings = settingsProblems(setup);
+  if (settings.length) add('settings', 'WARN', `.hq/setup.yml: ${settings.join('; ')}`, 'Fix the value (docs/settings.md), or remove the line to use the default; until then the prompts use the default.');
+  else add('settings', 'PASS', 'Settings in .hq/setup.yml are usable');
 
   // Tailoring
   const tracked = run('git', ['ls-files', '--error-unmatch', 'COMPANY.md'], root);
