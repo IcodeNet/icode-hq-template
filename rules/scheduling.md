@@ -53,10 +53,10 @@ A short check that runs between the hourly checks and confirms that work is actu
 Each keep-alive:
 
 1. reads `PAUSE` and the mode from the remote default branch, like the hourly check;
-2. does nothing else if an hourly check is running (its marker on the `continuous` issue is less than 40 minutes old);
+2. does nothing, and schedules nothing, if an hourly check is running (its marker on the `continuous` issue is less than 40 minutes old), because that check keeps the slots and the chain itself;
 3. checks that every agent slot is busy, up to the cap in `rules/core.md`: it gives an idle slot the next unblocked item, restarts or replaces a stopped agent, and asks a silent one for its status;
 4. makes sure the next hourly check and its backup exist, creating only the missing ones;
-5. schedules the next keep-alive (never more than one future keep-alive), or none when nothing is open.
+5. schedules the next keep-alive (never more than one future keep-alive), or none when nothing is open or every open item waits only for the owner and has a queue item.
 
 The keep-alive is small, but it runs often: every 15 minutes is up to 96 runs a day. Turn it on only with a usage cap in place. In agent products where a scheduled run comes back to the same session, the keep-alive can see and resume that session's agents; where each run starts fresh, it works from the handoff note and the open pull requests instead.
 
@@ -70,9 +70,9 @@ A weekday scheduled task that runs `prompts/morning-brief.md`: a short stand-up 
 
 ### Watchdog (opt-in)
 
-An hourly scheduled task that runs `prompts/watchdog.md` and looks for open work that nobody is checking on: open pull requests, unmerged recent branches and workflow runs waiting for approval (such as a deploy), in this repository and each one in `repos.yml`. It compares them with the future scheduled checks, the open queue items and, while continuous mode is off, the latest handoff note. It tells the owner about every item none of them names.
+An hourly scheduled task that runs `prompts/watchdog.md` and looks for open work that nobody is checking on: open pull requests, unmerged recent branches and workflow runs waiting for approval (such as a deploy), in this repository and each one in `repos.yml`. It compares them with the future scheduled checks (the keep-alive included), the open queue items and, while continuous mode is off, the latest handoff note. It tells the owner about every item none of them names.
 
-- It reads and reports only. It never fixes, merges, pushes, starts agents or changes a schedule; the session that owns the work schedules the missing check.
+- It reads and reports. Its only write is the watchdog issue and its label in the HQ repository itself. It never fixes, merges, pushes, starts agents or changes a schedule; the session that owns the work schedules the missing check.
 - It tells the owner through `notify` in `.hq/setup.yml`: `issue` (the default) comments on an open issue labelled `watchdog`, and GitHub sends the notification; `product` uses the agent product's own notification, such as a push notification; `both` does both. It repeats an unchanged list at most once a day.
 - `watchdog_days` (default 14) sets how recent an unmerged branch must be to count.
 - Run it in the cloud where your agent product offers that, so it keeps watching when a computer sleeps. Hourly is up to 24 short runs a day; set a usage cap first.

@@ -21,9 +21,11 @@ Run an HQ continuous check in this repository.
 3. Read AGENTS.md, rules/core.md, rules/company.md and rules/scheduling.md. The
    autonomy level is the one read in step 1. Read the settings from
    git show origin/<default>:.hq/setup.yml (docs/settings.md lists them):
-   check_minutes (default 60) and backup_minutes (default 30). Use a value only if it
-   is a whole number with check_minutes at least 60 and backup_minutes from 10 to
-   check_minutes minus 10; otherwise use the default and say so in the handoff.
+   check_minutes (default 60), backup_minutes (default 30) and keepalive_minutes
+   (default off). Use a value only if it is a whole number with check_minutes at least
+   60, backup_minutes from 10 to check_minutes minus 10 (minus 10 from the default 60
+   when check_minutes is unusable) and keepalive_minutes at least 10; otherwise use the
+   default (for keepalive_minutes: off) and say so in the handoff.
 4. Find the open issue labelled "continuous" (create it, titled "HQ continuous checks",
    if none exists). Read only the marker comments posted by the account this check runs as. If the latest
    of its "check started", "check still running" and "check finished" comments says
@@ -81,7 +83,7 @@ Run an HQ continuous check in this repository.
    exist, create none; otherwise create the missing ones, the next in check_minutes and
    a backup backup_minutes after it. Each check's message lists the open items by pull
    request, branch or agent (rules/core.md section 11), so a fresh session can pick
-   them up. If keepalive_minutes is set in .hq/setup.yml, work is open and no
+   them up. If keepalive_minutes from step 3 is a usable number, work is open and no
    keep-alive is scheduled, schedule one keep-alive (prompts/keep-alive.md) in
    keepalive_minutes. Open work is an uncommitted change or unpushed branch, an open
    pull request, a running agent or background command, or a deploy waiting to go out.

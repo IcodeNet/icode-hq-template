@@ -101,8 +101,8 @@ Work is **open** from the moment it starts until it is merged, recorded or dropp
 
 - **While continuous mode is on** (`rules/scheduling.md`):
   - The first action on new work is the schedule. If no future check exists, create the next check and its backup (and the keep-alive, if it is on) in the same turn, before anything else.
-  - No turn ends with open work and fewer than two future checks. Before every reply, compare the open work with the scheduled checks and create the missing ones first.
+  - No turn ends with open work and fewer than two future checks, unless every open item waits only for the owner and has a queue item (the last point below). Before every reply, compare the open work with the scheduled checks and create the missing ones first.
   - Each check's message names the open items (pull requests, branches, agents), so a fresh session can pick them up without this session's memory.
-- **While continuous mode is off,** nothing is scheduled. The last reply of the turn and the handoff note name every open item and its exact next step, so the owner or the next session can pick it up.
+- **While continuous mode is off,** no check is scheduled for open work (other scheduled tasks the owner set up, such as the morning brief, still run). The last reply of the turn and the handoff note name every open item and its exact next step, so the owner or the next session can pick it up.
 - A new question from the owner never closes open work. Answer it, and carry on with the open work in the same turn or leave a check that will. "I will do X next" counts only if a scheduled check or the handoff's next step names X.
 - The check chain ends only when nothing is open, or when every open item waits only for the owner and has a queue item. The last check says so in one line and lists those queue items.
