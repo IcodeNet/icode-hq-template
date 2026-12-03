@@ -44,7 +44,7 @@ The intervals are settings in `.hq/setup.yml`; `docs/settings.md` lists them wit
 
 ### Open work always has a check
 
-While continuous mode is on, work that a session starts is never left without a scheduled check (`rules/core.md` section 11). The first action on new work is the schedule; no turn ends with open work and fewer than two future checks; a question from the owner never closes open work. This is what stops a fix from sitting half-done because the conversation moved on.
+While continuous mode is on, work that a session starts is never left without a scheduled check (`rules/core.md` section 11). The first action on new work is the schedule; no turn ends with open work and fewer than two future checks, unless every open item waits only for the owner and has a queue item ("When the chain ends"); a question from the owner never closes open work. This is what stops a fix from sitting half-done because the conversation moved on.
 
 ### Keep-alive (opt-in, with continuous mode)
 
