@@ -33,8 +33,9 @@ It is off until the owner says yes. Every check spends usage, including checks t
 3. Marks its start on an open GitHub issue labelled `continuous`. If another check started (or last said it is still running) less than 40 minutes ago and has not marked itself finished, this check does not work: it only confirms the schedule. A long check refreshes its marker every 30 minutes, so two checks never work at once. Only markers from the account the checks run as count.
 4. Reads the state (status, open queue, latest handoff, open pull requests and CI), verifying from the source.
 5. Works on the next unblocked items within the caps in `rules/core.md`: at most `max_agents` agents (two by default), reviews by a separate session, fixes, and merges only where `rules/autonomy.md` allows, never a protected file. At level 0 it leaves ready pull requests for the owner and says so in the queue.
-6. Records progress, queue changes and a handoff note with the exact next step, and marks itself finished on the issue.
+6. Records progress, queue changes and a handoff note with the exact next step.
 7. **Keeps the chain alive:** the repository never has more than two future checks: the next one (in `check_minutes`, an hour by default) and a backup `backup_minutes` after that (30 minutes by default). A check creates only the missing ones, and none if two exist, so a missed or failed check never breaks the chain and checks never pile up. Each check's message names the open items (pull requests, branches, agents), so a fresh session can pick them up.
+8. Marks itself finished on the issue, last, after the missing checks exist (or the chain has ended), and only if it marked its start.
 
 The intervals are settings in `.hq/setup.yml`; `docs/settings.md` lists them with their defaults.
 

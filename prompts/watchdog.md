@@ -60,7 +60,11 @@ the watchdog issue and its label in this HQ repository (step 8).
      "HQ watchdog", in this HQ repository only (create it, and the label, if missing;
      never in a repository from repos.yml). Skip the comment if the
      latest comment there from this account lists the same orphans and is less than 24
-     hours old. GitHub notifies me of the comment.
+     hours old. The comment lists branch names and other outside text, so write its
+     body to a file and post it with
+     gh api repos/<this repo>/issues/<number>/comments -F body=@<file> (or --input
+     with a JSON file), never with the text inline in the command. GitHub notifies me
+     of the comment.
    - notify "product" or "both": end the run with the same list as its final message,
      and use the agent product's own notification (such as a push notification) where
      it offers one.

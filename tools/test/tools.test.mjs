@@ -189,6 +189,19 @@ test('bootstrap: keeps a template line in .hq/setup.yml when it rewrites the fil
   assert.equal(readSetup(dir).template, 'example-org/hq-template-fork');
 });
 
+test('bootstrap: rewriting .hq/setup.yml keeps comment lines and trailing comments', async () => {
+  const dir = makeRepo();
+  const before = '# Owner settings\nkeepalive_minutes: 15  # quarter hour\n\n# Check-in\ncheckin: off # for now\nmax_agents: "3" # raised\n';
+  writeFileSync(join(dir, '.hq', 'setup.yml'), before);
+  await bootstrap(dir, { answer: 'yes', gh: fakeGh(dir) });
+  const after = readFileSync(join(dir, '.hq', 'setup.yml'), 'utf8');
+  assert.equal(after, '# Owner settings\nkeepalive_minutes: 15  # quarter hour\n\n# Check-in\ncheckin: on # for now\nmax_agents: "3" # raised\nsurface: claude-code\n');
+  assert.deepEqual(readSetup(dir), { keepalive_minutes: '15', checkin: 'on', max_agents: '3', surface: 'claude-code' });
+  assert.equal(diagnose(dir, { gh: fakeGh(dir) }).find((x) => x.id === 'settings').status, 'PASS');
+  await bootstrap(dir, { answer: 'yes', gh: fakeGh(dir) });
+  assert.equal(readFileSync(join(dir, '.hq', 'setup.yml'), 'utf8'), after, 'a second run changes nothing');
+});
+
 test('bootstrap: without a terminal or --yes, the check-in stays off', async () => {
   const dir = makeRepo();
   const { ownerActions } = await bootstrap(dir, { gh: fakeGh(dir) });
