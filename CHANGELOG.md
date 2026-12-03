@@ -25,10 +25,18 @@ Until 1.0, minor versions may also carry migration notes; read them before upgra
 - Settings: `notify` (`issue` by default, or `product` or `both`) and `watchdog_days` (14). Doctor checks both. Bootstrap creates a `watchdog` label.
 - `rules/scheduling.md` gains a "Watchdog (opt-in)" section and an example line under "Schedules in use".
 
+### Working rules
+
+- `max_agents` in `.hq/setup.yml` (default 2) sets the agent cap that `AGENTS.md`, `rules/core.md` section 7 and the prompts use. `.hq/` is protected, so only the owner raises it; `rules/company.md` may still set a lower cap. Doctor checks it.
+- `rules/core.md` section 7: a larger model for a critical review only while it uses less than half of the usage allowance by default; `rules/company.md` may set a lower share.
+- `SECURITY.md` and the continuous-check and keep-alive prompts take the agent cap from `max_agents`, read only from `.hq/setup.yml` on the remote default branch; anything outside 1 to 10 counts as 2.
+- `rules/core.md` section 6: anything shared outside the company is written in the present tense; history stays in git, pull requests and HQ's records.
+- `rules/core.md` section 10, "Independent work gets its own session": a session suggests a dedicated session for independent work, registers it, and writes a kickoff handoff ending with a one-line opening message; each area has one owning session; sessions coordinate only through HQ files. `handoffs/_template.md` shows the kickoff sections.
+
 ### Migration to 0.2.5
 
 1. Paste `prompts/upgrade.md` with version `0.2.5`. It brings the kernel files, including `prompts/keep-alive.md` and `docs/settings.md`.
-2. `rules/scheduling.md` is a company file, so the upgrade does not change it. To take the new text, copy these from the template into it in a pull request you merge: the "Open work always has a check" and "Keep-alive (opt-in, with continuous mode)" sections, and the updated "Keeps the chain alive", "When work stops on a usage limit", "When the chain ends" and "Record it" paragraphs. The kernel rule in `rules/core.md` applies without this step.
+2. `rules/scheduling.md` is a company file, so the upgrade does not change it. To take the new text, copy these from the template into it in a pull request you merge: the "Open work always has a check" and "Keep-alive (opt-in, with continuous mode)" sections, and the updated "Keeps the chain alive", "When work stops on a usage limit", "When the chain ends" and "Record it" paragraphs, and step 5 of the continuous check ("Works on the next unblocked items", now capped at `max_agents` agents). The kernel rule in `rules/core.md` applies without this step.
 3. Optional: to turn on the keep-alive, add `keepalive_minutes: 15` to `.hq/setup.yml` in a pull request you merge, set up a scheduled task running `prompts/keep-alive.md`, and record it under "Schedules in use".
 4. Optional: to turn on the watchdog, copy the "Watchdog (opt-in)" section into `rules/scheduling.md`, set up an hourly scheduled task running `prompts/watchdog.md`, record it under "Schedules in use", and run `node tools/bootstrap.mjs` to create the `watchdog` label (or let the first run create it).
 

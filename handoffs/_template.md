@@ -20,3 +20,14 @@ next_step: Merge the scaffold PR once its review says ready and CI is green
 
 ## Exact next step
 The same sentence as `next_step` above, with any detail needed to start it cold.
+
+<!-- A kickoff note for a new session (rules/core.md section 10) adds:
+## Owns
+- The repository or area the new session owns, and what it must not touch.
+
+## First steps
+- The first two or three steps, known blockers and what it needs from the owner.
+
+## Opening message
+Read AGENTS.md and handoffs/<this file>, then start.
+-->

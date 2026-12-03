@@ -524,6 +524,8 @@ test('settings: defaults and good values pass, unusable values are named', () =>
   assert.match(settingsProblems({ keepalive_minutes: 'often' })[0], /keepalive_minutes/);
   assert.deepEqual(settingsProblems({ notify: 'both', watchdog_days: '30' }), []);
   assert.match(settingsProblems({ notify: 'email' })[0], /notify/);
+  assert.deepEqual(settingsProblems({ max_agents: '3' }), []);
+  assert.match(settingsProblems({ max_agents: '0' })[0], /max_agents/);
   assert.match(settingsProblems({ watchdog_days: '0' })[0], /watchdog_days/);
 });
 

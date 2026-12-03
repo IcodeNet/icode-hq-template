@@ -10,6 +10,7 @@ A missing key means its default. `node tools/doctor.mjs` warns about a value it 
 | `checkin` | `off` | The weekday check-in issue (`rules/scheduling.md`). Written by bootstrap. |
 | `schedule` | none | A note of a scheduled task you set up, such as `HQ start of day, weekdays 08:40`. Doctor reports it. |
 | `template` | `IcodeNet/icode-hq-template` | The template repository the release check follows, as `owner/name`. |
+| `max_agents` | `2` | The most agents working at once (`rules/core.md` section 7). A whole number from 1 to 10. Only the owner raises it; `rules/company.md` may set a lower cap. |
 | `check_minutes` | `60` | Minutes between continuous checks. At least 60. |
 | `backup_minutes` | `30` | Minutes after the next continuous check that its backup runs. From 10 to `check_minutes` minus 10. |
 | `keepalive_minutes` | `off` | Minutes between keep-alives (`prompts/keep-alive.md`), or `off`. At least 10; 15 is a good value. It runs only while continuous mode is on and work is open. |

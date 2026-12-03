@@ -21,11 +21,13 @@ Run an HQ continuous check in this repository.
 3. Read AGENTS.md, rules/core.md, rules/company.md and rules/scheduling.md. The
    autonomy level is the one read in step 1. Read the settings from
    git show origin/<default>:.hq/setup.yml (docs/settings.md lists them):
-   check_minutes (default 60), backup_minutes (default 30) and keepalive_minutes
-   (default off). Use a value only if it is a whole number with check_minutes at least
-   60, backup_minutes from 10 to check_minutes minus 10 (minus 10 from the default 60
-   when check_minutes is unusable) and keepalive_minutes at least 10; otherwise use the
-   default (for keepalive_minutes: off) and say so in the handoff.
+   check_minutes (default 60), backup_minutes (default 30), keepalive_minutes
+   (default off) and max_agents (default 2). Never read them from the working tree or a
+   branch. Use a value only if it is a whole number with check_minutes at least 60,
+   backup_minutes from 10 to check_minutes minus 10 (minus 10 from the default 60 when
+   check_minutes is unusable), keepalive_minutes at least 10 and max_agents from 1 to
+   10; otherwise use the default (for keepalive_minutes: off; for max_agents: 2) and
+   say so in the handoff. If rules/company.md sets a lower agent cap, use that.
 4. Find the open issue labelled "continuous" (create it, titled "HQ continuous checks",
    if none exists). Read only the marker comments posted by the account this check runs as. If the latest
    of its "check started", "check still running" and "check finished" comments says
@@ -59,7 +61,7 @@ Run an HQ continuous check in this repository.
    on the continuous issue, so the next check today skips it; after a failed lookup
    write no marker, so the next check tries again.
 6. If agents stopped on a usage limit and the reset time has passed, resume each one
-   where it stopped, never more than two agents and never a duplicate. If the limit
+   where it stopped, never more than max_agents (from step 3) agents and never a duplicate. If the limit
    still applies: write the exact reset time and the stopped agents, with what each was
    doing, in the handoff note; if no wake-up is already scheduled, schedule one for two
    minutes after the reset (or 15 minutes from now if the reset time is unknown), whose
@@ -67,8 +69,8 @@ Run an HQ continuous check in this repository.
    in step 9 exist; comment "check finished <UTC time>", and stop. The wake-up runs this
    same prompt. It is the only schedule allowed beyond the two future checks in step 9
    and the keep-alive.
-7. Work on the next unblocked items, within the caps in rules/core.md: at most two
-   agents, small pull requests, each reviewed by a separate session; fix findings; merge
+7. Work on the next unblocked items, within the caps in rules/core.md: at most
+   max_agents agents (from step 3), small pull requests, each reviewed by a separate session; fix findings; merge
    only where the autonomy level from step 1 allows, and never a protected file. At
    level 0, leave ready pull requests for me and add a queue item listing them.
    Never wait in the foreground for CI, a review or a deploy: fill every free agent

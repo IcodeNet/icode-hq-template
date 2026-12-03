@@ -14,7 +14,9 @@ Run an HQ keep-alive in this repository.
    the switches only from that branch on the remote: the autonomy level from
    git show origin/<default>:rules/autonomy.md, the mode from
    git show origin/<default>:rules/scheduling.md and the settings from
-   git show origin/<default>:.hq/setup.yml. PAUSE exists if
+   git show origin/<default>:.hq/setup.yml (never from the working tree or a branch).
+   max_agents is a whole number from 1 to 10; for anything else, or if it is missing,
+   use 2. If rules/company.md sets a lower agent cap, use that. PAUSE exists if
    git cat-file -e origin/<default>:PAUSE succeeds, or if a PAUSE file is in the working
    tree. If PAUSE exists, report that HQ is paused, schedule nothing, and stop.
 2. If rules/scheduling.md on the default branch does not say "Continuous mode: on", or
@@ -31,8 +33,7 @@ Run an HQ keep-alive in this repository.
    running" less than 40 minutes ago with no "check finished" after it, an hourly check
    is working: it keeps the slots busy and the chain alive itself. Schedule nothing,
    report that in one line, and stop.
-6. Keep the slots busy, within the agent cap in rules/core.md (or the lower one in
-   rules/company.md):
+6. Keep the slots busy, never more than max_agents (from step 1) agents at a time:
    - give an idle slot the next unblocked item that does not touch the files of the
      work in flight or the change under review;
    - restart or replace an agent that stopped, unless I said to drop that work; never
