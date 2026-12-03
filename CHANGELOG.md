@@ -19,11 +19,18 @@ Until 1.0, minor versions may also carry migration notes; read them before upgra
 - Settings: `docs/settings.md` lists the keys in `.hq/setup.yml` with their defaults. New: `check_minutes` (60), `backup_minutes` (30) and `keepalive_minutes` (off). `tools/doctor.mjs` warns about a value it cannot use.
 - `AGENTS.md` section 4 and `prompts/continuous-check.md` apply the open-work rule.
 
+### Watchdog
+
+- `prompts/watchdog.md` (new, opt-in): an hourly, read-only scheduled task that finds open work nobody is checking on (open pull requests from the owner, members or collaborators, unmerged branches from the last `watchdog_days` days with no pull request, and workflow runs waiting for approval) in this repository and each one in `repos.yml`, compares it with the future scheduled checks, the open queue and, while continuous mode is off, the latest handoff, and tells the owner about the rest. It never fixes, merges, pushes, starts agents or changes a schedule.
+- Settings: `notify` (`issue` by default, or `product` or `both`) and `watchdog_days` (14). Doctor checks both. Bootstrap creates a `watchdog` label.
+- `rules/scheduling.md` gains a "Watchdog (opt-in)" section and an example line under "Schedules in use".
+
 ### Migration to 0.2.5
 
 1. Paste `prompts/upgrade.md` with version `0.2.5`. It brings the kernel files, including `prompts/keep-alive.md` and `docs/settings.md`.
 2. `rules/scheduling.md` is a company file, so the upgrade does not change it. To take the new text, copy these from the template into it in a pull request you merge: the "Open work always has a check" and "Keep-alive (opt-in, with continuous mode)" sections, and the updated "Keeps the chain alive", "When work stops on a usage limit", "When the chain ends" and "Record it" paragraphs. The kernel rule in `rules/core.md` applies without this step.
 3. Optional: to turn on the keep-alive, add `keepalive_minutes: 15` to `.hq/setup.yml` in a pull request you merge, set up a scheduled task running `prompts/keep-alive.md`, and record it under "Schedules in use".
+4. Optional: to turn on the watchdog, copy the "Watchdog (opt-in)" section into `rules/scheduling.md`, set up an hourly scheduled task running `prompts/watchdog.md`, record it under "Schedules in use", and run `node tools/bootstrap.mjs` to create the `watchdog` label (or let the first run create it).
 
 ## 0.2.4 (2026-12-01)
 

@@ -477,7 +477,7 @@ echo "$@" >> "${log}"
 case "$*" in
   "api repos/acme-widgets/hq --jq .default_branch") echo main ;;
   "api repos/acme-widgets/hq --jq .visibility") echo private ;;
-  "api repos/acme-widgets/hq/labels?per_page=100 --jq .[].name") printf 'check-in\\ndecision\\nowner-action\\ncontinuous\\n' ;;
+  "api repos/acme-widgets/hq/labels?per_page=100 --jq .[].name") printf 'check-in\\ndecision\\nowner-action\\ncontinuous\\nwatchdog\\n' ;;
   "api repos/acme-widgets/hq/branches/main/protection") echo '{"enforce_admins":{"url":"x","enabled":${adminsOn}},"allow_force_pushes":{"enabled":false}}' ;;
   "api -X POST repos/acme-widgets/hq/branches/main/protection/enforce_admins") echo '{"enabled":true}' ;;
   "auth status") exit 0 ;;
@@ -522,6 +522,9 @@ test('settings: defaults and good values pass, unusable values are named', () =>
   assert.match(settingsProblems({ backup_minutes: '55' })[0], /backup_minutes .* 10 to 50/);
   assert.match(settingsProblems({ keepalive_minutes: '5' })[0], /keepalive_minutes/);
   assert.match(settingsProblems({ keepalive_minutes: 'often' })[0], /keepalive_minutes/);
+  assert.deepEqual(settingsProblems({ notify: 'both', watchdog_days: '30' }), []);
+  assert.match(settingsProblems({ notify: 'email' })[0], /notify/);
+  assert.match(settingsProblems({ watchdog_days: '0' })[0], /watchdog_days/);
 });
 
 test('doctor: warns about an unusable setting', () => {

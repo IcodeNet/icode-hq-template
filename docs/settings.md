@@ -13,6 +13,8 @@ A missing key means its default. `node tools/doctor.mjs` warns about a value it 
 | `check_minutes` | `60` | Minutes between continuous checks. At least 60. |
 | `backup_minutes` | `30` | Minutes after the next continuous check that its backup runs. From 10 to `check_minutes` minus 10. |
 | `keepalive_minutes` | `off` | Minutes between keep-alives (`prompts/keep-alive.md`), or `off`. At least 10; 15 is a good value. It runs only while continuous mode is on and work is open. |
+| `notify` | `issue` | How the watchdog tells the owner: `issue` (a comment on the open `watchdog` issue, which GitHub notifies), `product` (the agent product's own notification, such as a push notification) or `both`. |
+| `watchdog_days` | `14` | How many days back the watchdog looks for unmerged branches. From 1 to 90. |
 
 Every scheduled run spends usage, including runs that find nothing to do. Set a usage or spending cap in your agent product before you shorten an interval or turn on the keep-alive.
 
@@ -23,4 +25,6 @@ checkin: on
 check_minutes: 60
 backup_minutes: 30
 keepalive_minutes: 15
+notify: issue
+watchdog_days: 14
 ```

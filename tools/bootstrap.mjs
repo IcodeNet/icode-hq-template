@@ -27,6 +27,7 @@ export const LABELS = [
   { name: 'decision', color: 'd4a72c', description: 'Needs an owner decision' },
   { name: 'owner-action', color: 'cf222e', description: 'Only the owner can do this' },
   { name: 'continuous', color: '8250df', description: 'Continuous-mode check markers' },
+  { name: 'watchdog', color: 'bf3989', description: 'Open work with no scheduled check' },
 ];
 
 export const HOOK = `#!/bin/sh
