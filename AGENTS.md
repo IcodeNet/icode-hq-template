@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repository is the head office for a company and its AI agents: the shared place for plans, decisions, progress, reviews and handoffs. The owner named in `rules/company.md` makes the final call on everything listed as an owner gate below.
+This repository is the head office for a company and its AI agents: the shared place for plans, decisions, progress, reviews and handoffs. The owner named in `rules/company.md` makes the final call on everything listed as an owner gate below. That file is not in the template: setup writes it from your answers (`START-HERE.md`, step 4), and `examples/acme-widgets/rules/company.md` shows a finished one.
 
 Every agent reads this file first, in every session, whatever product it runs in.
 

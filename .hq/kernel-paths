@@ -11,6 +11,7 @@ UPGRADING.md
 CHANGELOG.md
 PAUSE.example
 rules/core.md
+rules/README.md
 prompts/
 tools/
 .hq/schemas/

@@ -8,6 +8,16 @@ HQ uses semantic versions, and each release is tagged `v<version>` (such as `v0.
 
 Until 1.0, minor versions may also carry migration notes; read them before upgrading.
 
+## 0.2.7 (2026-12-29)
+
+- `AGENTS.md`: the opening says that `rules/company.md` is not in the template. Setup writes it from the owner's answers (`START-HERE.md`, step 4), `examples/acme-widgets/rules/company.md` shows a finished one. Before, the opening read as if the file was already there.
+- New `rules/README.md` (kernel): what each file in `rules/` is for, which ones an upgrade replaces, and that `rules/company.md` arrives with setup.
+
+### Migration to 0.2.7
+
+1. Paste `prompts/upgrade.md` with version `0.2.7`. Both changes are kernel files, so the upgrade brings them.
+2. No company file changes.
+
 ## 0.2.6 (2026-12-03)
 
 - `prompts/continuous-check.md`: the check comments "check finished" last, after step 9 has created the missing checks (or the chain has ended), not in step 8. A keep-alive can no longer see a finished check while that check is still creating checks, so the two cannot together go past the two-check cap.
